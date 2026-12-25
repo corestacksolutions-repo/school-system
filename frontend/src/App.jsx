@@ -1,9 +1,12 @@
 import { RouterProvider } from "react-router-dom"
 import router from './Routes'
+import AppContextProvider from "./context/AppContext"
 
 const App = () => {
   return (
-    <RouterProvider router={router} />
+    <AppContextProvider>
+      <RouterProvider router={router} />
+    </AppContextProvider>
   )
 }
 

@@ -1,7 +1,19 @@
 
 import { Link } from "react-router-dom";
+import { assets } from '../assets/assets_frontend/assets.js' 
+import { useContext } from "react";
+import { AppContext } from "../context/AppContext.jsx";
 
 const Navbar = () => {
+
+      const {
+         setUserState
+      } = useContext(AppContext)
+
+
+      const eventHandler = (e) => {
+         console.log(e)
+      }
       
     return (
         <header className={`fixed top-0 w-full z-50 lg: 0' : 'lg:opac ity-0 lg:-t ranslate-y-full'} transition-all delay-300 duration-1000`}>
@@ -43,9 +55,26 @@ const Navbar = () => {
                            </Link>
                     </nav>
 
-                   <Link to='/' className="px-4 p-1 bg-blue-900 text-white font-light hover:bg-blue-900">
+                   {/* <Link to='/' className="px-4 p-1 bg-blue-900 text-white font-light hover:bg-blue-900">
                       Log In
-                   </Link>
+                   </Link> */}
+
+                  <div className='flex items-center gap-2 cursor-pointer group relative px-4 p-1 bg-blue-900 text-white font-light hover:bg-blue-900'>
+                     {/* <img className='w-8 h-8 object-center rounded-full' src={userData.image} alt="Profile" /> */}
+                     <p>
+                        Login as
+                     </p>
+                     <img className='w-2.5' src={assets.dropdown_icon} alt="Dropdown" />
+
+                     <div className="absolute top-0 right-0 py-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block">
+                        <div className="min-w-48 bg-stone-100 rounded flex flex-col gap-4 p-4">
+                              <p onClick={() => eventHandler()} className='hover:text-black cursor-pointer'>Adminstrator</p>
+                              <p onClick={() => navigate('my-appointments')} className='hover:text-black cursor-pointer'>Teacher</p>
+                              <p onClick={() => navigate('my-profile')} className='hover:text-black cursor-pointer'>Parent</p>
+                              <p onClick={() => navigate('my-appointments')} className='hover:text-black cursor-pointer'>Student</p>
+                        </div>
+                     </div>
+                  </div>
               </div>
         </header>
     );
