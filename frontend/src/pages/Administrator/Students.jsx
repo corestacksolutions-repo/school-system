@@ -6,9 +6,12 @@ import {
   Trophy,
   Users,
 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const Students = () => {
   const { adminData, adminToken } = useContext(AdminContext);
+
+  const navigate = useNavigate()
 
   // Temporary sample data
   const students = [
@@ -81,7 +84,7 @@ const Students = () => {
         <div className="flex items-center justify-between mb-4">
           <p className="text-lg font-medium">All Students</p>
 
-          <button className="text-sm font-medium px-4 py-2 rounded bg-[#5F6FFF] text-white hover:bg-blue-900 transition-all">
+          <button onClick={() => navigate('/students/add-student')} className="text-sm font-medium px-4 py-2 rounded bg-[#5F6FFF] text-white hover:bg-blue-900 transition-all">
             Add Student
           </button>
         </div>

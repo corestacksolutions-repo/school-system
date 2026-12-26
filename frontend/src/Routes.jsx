@@ -13,6 +13,10 @@ import Classes from './pages/Administrator/Classes';
 import Teachers from './pages/Administrator/Teachers';
 import Students from './pages/Administrator/Students';
 import Parents from './pages/Administrator/Parents';
+import AddClass from './pages/Administrator/AddClass';
+import AddTeacher from './pages/Administrator/AddTeacher';
+import AddStudent from './pages/Administrator/AddStudent';
+import AddParent from './pages/Administrator/AddParent';
 
 
 const router = createBrowserRouter([
@@ -33,20 +37,36 @@ const router = createBrowserRouter([
                 Component: Dashboard
             },
             {
-                path: '/add-classes',
+                path: '/classes',
                 Component: Classes
             },
             {
-                path: '/add-teacher',
+                path: '/teachers',
                 Component: Teachers
             },
             {
-                path: '/add-student',
+                path: '/students',
                 Component: Students
             },
             {
-                path: '/add-parent',
+                path: '/parents',
                 Component: Parents
+            },
+            {
+                path: '/classes/add-class',
+                Component: AddClass
+            },
+            {
+                path: '/teachers/add-teacher',
+                Component: AddTeacher
+            },
+            {
+                path: '/students/add-student',
+                Component: AddStudent
+            },
+            {
+                path: '/parents/add-parent',
+                Component: AddParent
             }
         ]
     },

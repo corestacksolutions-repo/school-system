@@ -65,7 +65,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/add-teacher'
+                    to='/teachers'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
@@ -79,7 +79,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/add-parent'
+                    to='/parents'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
@@ -94,7 +94,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/add-student'
+                    to='/students'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
@@ -109,7 +109,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/add-classes'
+                    to='/classes'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
