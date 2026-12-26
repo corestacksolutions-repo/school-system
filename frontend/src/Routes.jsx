@@ -8,6 +8,7 @@ import AdminRoutesLayout from './layouts/AdminRoutesLayout';
 import TeacherRoutesLayout from './layouts/TeacherRoutesLayout';
 import ParentRoutesLayout from './layouts/ParentRoutesLayout';
 import StudentRoutesLayout from './layouts/StudentRoutesLayout';
+import Dashboard from './pages/Administrator/Dashboard';
 
 
 const router = createBrowserRouter([
@@ -23,10 +24,10 @@ const router = createBrowserRouter([
         
         Component: AdminRoutesLayout,
         children: [
-            // {
-            //     path: '/',
-            //     Component: Dashboard
-            // },
+            {
+                path: '/admin-dashboard',
+                Component: Dashboard
+            },
             // {
             //     path: '/add-doctor',
             //     Component: AddDoctor

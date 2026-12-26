@@ -39,20 +39,22 @@ const Login = () => {
             if (userState === 'Admin') {
                 console.log(`Submitting as Admin`)
 
-                const {
-                    data
-                } = await axios.post(backendUrl+`/api/admin/login`, 
-                    payload
-                )
-                console.log(data)
+                // const {
+                //     data
+                // } = await axios.post(backendUrl+`/api/admin/login`, 
+                //     payload
+                // )
+                // console.log(data)
                 
-                if (data.success) {
-                    localStorage.setItem('adminToken', data.token)
-                    setAdminToken(data.token)
-                    navigate('/', {replace: true})
-                }else {
-                    // toast.error(data.message)
-                }
+                // if (data.success) {
+                //     localStorage.setItem('adminToken', data.token)
+                //     setAdminToken(data.token)
+                //     navigate('/', {replace: true})
+                // }else {
+                //     // toast.error(data.message)
+                // }
+
+                navigate('/admin-dashboard')
                 
                 console.log(data, data.token)
             }else if (userState === 'Teacher') {
