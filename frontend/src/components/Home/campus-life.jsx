@@ -2,7 +2,7 @@
 import campusLifeData from "../../data/campus-life"
 import {Link} from 'react-router'
 import { FaArrowRight } from 'react-icons/fa';
-
+import schoolTourVideo from "../../assets/assets_frontend/videos/school-tour.mp4"
 
 export default function Campus() {
      return (
@@ -16,7 +16,7 @@ export default function Campus() {
                               Campus Life
                            </h1>
 
-                           <div className="grid lg: grid-cols-2 gap mb-8 rounded-3xl overflow-hidden">
+                           <div className="grid lg: grid-cols-2 gap mb-8 rounded overflow-hidden">
                                 
                                 {campusLifeData.map((item)=>
                                    <div className="w-full">
@@ -45,7 +45,7 @@ export default function Campus() {
 
                         {/*single picture */}
                         <div className="w-full h-full ">
-                            <div className="h-full w-7/10 mx-auto bg-black rounded-full overflow-hidden">
+                            <div className="h-full w-7/10 mx-auto bg-black rounded rounded-t-full overflow-hidden">
                                 <img src="https://i.pinimg.com/1200x/62/34/f3/6234f38119c4844983321445756982ce.jpg" 
                                      alt="lab appratus" className="w-full h-full object-cover" />
                             </div>
@@ -59,11 +59,9 @@ export default function Campus() {
                               and team athletics.
                          </p>
                         
-                        <div className=" bottom-0 bg-black w-full overflow-hiiden">
-                           
-                           
-                           <figure className="campus-card h-50">
-                             { /*<video
+                        <div className=" bottom-0 w-full overflow-hidden rounded">
+                           <figure className="campus-card min-h-50">
+                             <video
                                  controls
                                  preload="metadata"
                                  playsInline
@@ -71,10 +69,9 @@ export default function Campus() {
                                 // aria-label={item.imageAlt}
                                  className="w-full aspect-video object-cover rounded-xl"
                                  >
-                                 </video>
-}
-                                 */}
-                              </figure>
+                                    <source src={schoolTourVideo} className="" />
+                              </video>
+                           </figure>
 
 
                          
