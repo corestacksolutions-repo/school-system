@@ -45,9 +45,9 @@ const Sidebar = () => {
                 />  
             </div>
 
-            <h3 className='p-4 text-lg border-b border-gray-50'>
+            {/* <h3 className='p-4 text-lg border-b border-gray-50'>
                 Week#: Date
-            </h3>
+            </h3> */}
 
             <nav className='mt-3 flex flex-col gap-5 p-4'>
                 <NavLink 
@@ -55,7 +55,7 @@ const Sidebar = () => {
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
-                        Create Collection
+                        Teacher
                     </p>
 
                     <IoCreate
@@ -69,7 +69,37 @@ const Sidebar = () => {
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
-                        Available Collections
+                        Parents
+                    </p>
+
+                    <RiArrowDropDownLine
+                        size={30}
+                        className='text-black'
+                    />  
+                        
+                </NavLink>
+
+                <NavLink 
+                    to='/create-collection'
+                    className='flex items-center justify-between cursor-pointer'
+                >
+                    <p className='text-xl'>
+                        Students
+                    </p>
+
+                    <RiArrowDropDownLine
+                        size={30}
+                        className='text-black'
+                    />  
+                        
+                </NavLink>
+
+                <NavLink 
+                    to='/create-collection'
+                    className='flex items-center justify-between cursor-pointer'
+                >
+                    <p className='text-xl'>
+                        Classes
                     </p>
 
                     <RiArrowDropDownLine
