@@ -1,11 +1,14 @@
 import React, { useContext } from 'react'
 import { assets } from '../../assets/assets_admin/assets.js'
-import { AdminContext } from '../context/AdminContext'
+import { AdminContext } from '../../context/AdminContext'
 import { ParentContext } from '../../context/ParentContext'
 import { TeacherContext } from '../../context/TeacherContext'
 import { StudentContext } from '../../context/StudentContext'
+import { useNavigate } from 'react-router-dom'
 
 const PannelNavbar = () => {
+
+    const navigate = useNavigate()
 
     const {adminToken, setAdminToken} = useContext(AdminContext)
     const {parentToken, setParentToken} = useContext(ParentContext)
@@ -38,7 +41,7 @@ const PannelNavbar = () => {
                   ? 'Parent'
                   : studentToken
                     ? 'Student'
-                    : ''
+                    : navigate('/')
               }
         </p>
       </div>

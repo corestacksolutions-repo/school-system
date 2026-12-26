@@ -23,40 +23,40 @@ const router = createBrowserRouter([
         
         Component: AdminRoutesLayout,
         children: [
-            {
-                path: '/',
-                Component: Dashboard
-            },
-            {
-                path: '/add-doctor',
-                Component: AddDoctor
-            },
-            {
-                path: '/all-appointments',
-                Component: AllAppointments
-            },
-            {
-                path: '/doctors-list',
-                Component: DoctorsList
-            }
+            // {
+            //     path: '/',
+            //     Component: Dashboard
+            // },
+            // {
+            //     path: '/add-doctor',
+            //     Component: AddDoctor
+            // },
+            // {
+            //     path: '/all-appointments',
+            //     Component: AllAppointments
+            // },
+            // {
+            //     path: '/doctors-list',
+            //     Component: DoctorsList
+            // }
         ]
     },
 
     {
         Component: TeacherRoutesLayout,
         children: [
-            {
-                path: "/teacher-dashboard",
-                Component: DoctorDashboard
-            },
-            {
-                path: '/teacher-appointments',
-                Component: DoctorAppointments
-            },
-            {
-                path: '/teacher-profile',
-                Component: DoctorProfile
-            }
+            // {
+            //     path: "/teacher-dashboard",
+            //     Component: DoctorDashboard
+            // },
+            // {
+            //     path: '/teacher-appointments',
+            //     Component: DoctorAppointments
+            // },
+            // {
+            //     path: '/teacher-profile',
+            //     Component: DoctorProfile
+            // }
         ]
 
     },
@@ -64,18 +64,18 @@ const router = createBrowserRouter([
     {
         Component: ParentRoutesLayout,
         children: [
-            {
-                path: "/parent-dashboard",
-                Component: DoctorDashboard
-            },
-            {
-                path: '/parent-appointments',
-                Component: DoctorAppointments
-            },
-            {
-                path: '/parent-profile',
-                Component: DoctorProfile
-            }
+            // {
+            //     path: "/parent-dashboard",
+            //     Component: DoctorDashboard
+            // },
+            // {
+            //     path: '/parent-appointments',
+            //     Component: DoctorAppointments
+            // },
+            // {
+            //     path: '/parent-profile',
+            //     Component: DoctorProfile
+            // }
         ]
 
     },
@@ -83,18 +83,18 @@ const router = createBrowserRouter([
     {
         Component: StudentRoutesLayout,
         children: [
-            {
-                path: "/student-dashboard",
-                Component: DoctorDashboard
-            },
-            {
-                path: '/student-appointments',
-                Component: DoctorAppointments
-            },
-            {
-                path: '/student-profile',
-                Component: DoctorProfile
-            }
+            // {
+            //     path: "/student-dashboard",
+            //     Component: DoctorDashboard
+            // },
+            // {
+            //     path: '/student-appointments',
+            //     Component: DoctorAppointments
+            // },
+            // {
+            //     path: '/student-profile',
+            //     Component: DoctorProfile
+            // }
         ]
 
     },
