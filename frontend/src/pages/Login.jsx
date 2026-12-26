@@ -143,7 +143,7 @@ const Login = () => {
                     className='border border-[#DADADA] rounded w-full p-2 mt-1'
                 />
             </div>
-            <button className='bg-[#5F6FFF] text-white w-full py-2 rounded-md text-base'>
+            <button className='bg-blue-900 text-white w-full py-2 rounded-md text-base'>
                 Login
             </button>
 
