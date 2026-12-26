@@ -1,4 +1,4 @@
-import { createContext } from "react"
+import { createContext, useState } from "react"
 
 
 export const AppContext = createContext()
@@ -6,12 +6,15 @@ export const AppContext = createContext()
 
 const AppContextProvider = (props) => {
 
-    const [userState, setUserState] = ('')
+    const [userState, setUserState] = useState('Admin')
+    
 
+    const currency = 'MK'
 
     const value = {
         userState,
-        setUserState
+        setUserState,
+        currency
     }
 
   return (

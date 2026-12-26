@@ -1,18 +1,23 @@
 
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { assets } from '../assets/assets_frontend/assets.js' 
 import { useContext } from "react";
 import { AppContext } from "../context/AppContext.jsx";
 
 const Navbar = () => {
 
+      const navigate = useNavigate()
+
       const {
-         setUserState
+         setUserState,
+         userState
       } = useContext(AppContext)
 
 
-      const eventHandler = (e) => {
-         console.log(e)
+      const setUser = (user) => {
+         console.log(user)
+         setUserState(user)
+         navigate('/login')
       }
       
     return (
@@ -24,7 +29,7 @@ const Navbar = () => {
                        </div>
 
 
-                       <p className="flex flex-col leading-tight tracking-wider text-lg">
+                       <div className="flex flex-col leading-tight tracking-wider text-lg">
                            
                            <p className="">
                                 Paulendo 
@@ -33,7 +38,7 @@ const Navbar = () => {
                                 Acadamy
                            </p> 
                            
-                       </p>
+                       </div>
                        
                    </div>
 
@@ -68,10 +73,10 @@ const Navbar = () => {
 
                      <div className="absolute top-0 right-0 py-14 text-base font-medium text-gray-600 z-20 hidden group-hover:block">
                         <div className="min-w-48 bg-stone-100 rounded flex flex-col gap-4 p-4">
-                              <p onClick={() => eventHandler()} className='hover:text-black cursor-pointer'>Adminstrator</p>
-                              <p onClick={() => navigate('my-appointments')} className='hover:text-black cursor-pointer'>Teacher</p>
-                              <p onClick={() => navigate('my-profile')} className='hover:text-black cursor-pointer'>Parent</p>
-                              <p onClick={() => navigate('my-appointments')} className='hover:text-black cursor-pointer'>Student</p>
+                              <p onClick={() => setUser('Admin')} className='hover:text-black cursor-pointer'>Adminstrator</p>
+                              <p onClick={() => setUser('Teacher')} className='hover:text-black cursor-pointer'>Teacher</p>
+                              <p onClick={() => setUser('Parent')} className='hover:text-black cursor-pointer'>Parent</p>
+                              <p onClick={() => setUser('Student')} className='hover:text-black cursor-pointer'>Student</p>
                         </div>
                      </div>
                   </div>
