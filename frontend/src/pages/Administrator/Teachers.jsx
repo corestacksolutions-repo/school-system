@@ -1,8 +1,74 @@
-import React from 'react'
-import { FaEdit, FaTrash } from 'react-icons/fa'
-import { IoTrash } from 'react-icons/io5'
-import { RiEditLine } from 'react-icons/ri'
-import { TbTrashX } from 'react-icons/tb'
+
+
+
+{/*data */}
+const teachersData = [
+  {
+    id: 1,
+    fullName: "Grace Banda",
+    department: "Science",
+    idNumber: "TX0001",
+    classes: ["Form 3A", "Form 4B"],
+    phoneNumber: "+265 991 204 511"
+  },
+  {
+    id: 2,
+    fullName: "Daniel Phiri",
+    department: "Mathematics",
+    idNumber: "TX0002",
+    classes: ["Form 2A", "Form 4A"],
+    phoneNumber: "+265 882 319 408"
+  },
+  {
+    id: 3,
+    fullName: "Chisomo Mwale",
+    department: "English",
+    idNumber: "TX0003",
+    classes: ["Form 1B"],
+    phoneNumber: "+265 993 482 190"
+  },
+  {
+    id: 4,
+    fullName: "Patrick Nkhoma",
+    department: "Computer Studies",
+    idNumber: "TX0004",
+    classes: ["Form 3B", "Form 4A"],
+    phoneNumber: "+265 884 551 723"
+  },
+  {
+    id: 5,
+    fullName: "Thandiwe Gondwe",
+    department: "Humanities",
+    idNumber: "TX0005",
+    classes: ["Form 1A", "Form 2B"],
+    phoneNumber: "+265 995 612 334"
+  },
+  {
+    id: 6,
+    fullName: "Samuel Kachale",
+    department: "Physical Education",
+    idNumber: "TX0006",
+    classes: ["Form 2A"],
+    phoneNumber: "+265 888 740 912"
+  },
+  {
+    id: 7,
+    fullName: "Ester Mhone",
+    department: "Science",
+    idNumber: "TX0007",
+    classes: ["Form 1A", "Form 3A"],
+    phoneNumber: "+265 997 823 456"
+  },
+  {
+    id: 8,
+    fullName: "Victor Chirwa",
+    department: "Agriculture",
+    idNumber: "TX0008",
+    classes: ["Form 2B", "Form 4B"],
+    phoneNumber: "+265 881 905 647"
+  }
+];
+
 
 const Teachers = () => {
   return (
@@ -17,52 +83,35 @@ const Teachers = () => {
                 Add new teacher
              </button>
         </div> 
+            
 
+
+       {/*overview */}
+        <div className="flex gap-4 w-full mb-10">
+              <div className="w-40 h-20 bg-blue-600/10 rounded">
+                   
+              </div>
+
+               <div className="w-40 h-20 rounded bg-blue-600/10">
+                   
+              </div>
+
+              <div className="w-40 h-20 rounded bg-blue-600/10">
+                   
+              </div>
+        </div>
 
         {/*content table*/}
 
         <div className="w-full min-h-80 rounded bg-white">
            <div class="overflow-x-auto ">
-              {/**list of teachers on mobile */}
-              <div className="lg:hidden grid grid-cols-2 gap-3">
-                   <div className="flex flex-col gap-3 border-r border-b border-gray-300 p-2">
-                        <div className="border size-10 rounded-full bg-gray-100">
-                            {/*<img src="" alt="" className="" />*/}
-                            
-                        </div>
-                        <div className="flex flex-col">
-                            <text className="">Smart Kaunda</text>
-                            <text className="text-[12px] font-light">Science department</text> 
-                        </div>
-                        
-                        <div className="text-sm">
-                          <span className="flex items-center gap-2 ">
-                            <small className="font-semibold">ID : </small>
-                            <small className="">TX02VT...</small>
-                          </span>
-                          <span className="text- flex items-center gap-2 ">
-                              <small className="font-semibold">Phone : </small>
-                              <small className="text-[10px]">+265981457286</small>
-                          </span>
-
-                          <div className=" ">
-                              <small className="font-semibold"> Asigned classes: </small>
-                              <ul className="ml-4 -space-y-1">
-                                  <li className=""> Form one</li>
-                                    <li className="">Form two</li>
-                              </ul>
-                          </div>
-                        </div>
-                        
-                </div>
-                  
-              </div>
               
 
-               {/*list of teachers on desktop */}
-               <div className="hidden lg:block w-full text-sm text-left text-gray-700 border-t border-l border-gray-300 rounded overflow-hidden">
+               {/*list of teachers  */}
+               
+               <div className="min-w-[800px] w-full text-sm text-left text-gray-700 border-t border-l border-gray-300 rounded overflow-hidden">
                     {/* Header Row */}
-                    <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.5fr] bg-gray-100 font-semibold">
+                    <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.7fr] bg-gray-100 font-semibold">
                       <div className="border-r border-b border-gray-300 px-4 py-2">#</div>
                        <div className="border-r border-b border-gray-300 px-4 py-2">Name </div>
                       <div className="border-r border-b border-gray-300 px-4 py-2">ID</div>
@@ -72,48 +121,55 @@ const Teachers = () => {
                     </div>
 
                     {/* Data Row */}
-                    <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.5fr] bg-white">
+                    {teachersData.map((data)=>
+                    <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.7fr] bg-white">
                       <div className="border-r border-b border-gray-300 px-4 py-2">
-                          1
+                          {data.id}
                       </div>
                       <div className="flex gap-3 items-center border-r border-b border-gray-300 px-4 py-2">
-                           <div className="border size-10 rounded-full bg-gray-100">
+                           <div className="shrink-0 border border-black/20 size-10 rounded-full bg-yellow-600/10">
                                {/*<img src="" alt="" className="" />*/}
                                 
                            </div>
                            <div className="flex flex-col">
-                               <text className="">Smart Kaunda</text>
-                               <text className="text-[12px] font-light">Science department</text> 
+                               <text className="">
+                                  {data.fullName}
+                               </text>
+                               <text className="text-[12px] font-light">
+                                  {data.department}
+                                </text> 
                            </div>
                       </div>
                       <div className="border-r border-b border-gray-300 px-4 py-2">
-                           TX04...
+                           {data.idNumber}
                       </div>
                       <div className="border-r border-b border-gray-300 px-4 py-2">
-                           <a href="#" className="">+265 981 457 286</a>  
+                           <a href="#" className="">{data.phoneNumber}</a>  
                       </div>
                       <div className="flex flex-wrap gap-3 border-r border-b border-gray-300 px-4 py-2">
-                          <p className="">
-                              Form one ,
-                          </p>
-                          <p className="">
-                              Form two
-                          </p> ,
+                          {/*classes */}
+                          {data.classes.map((item)=>
+                            <p className="font-semibold text-xs">
+                               {item},
+                            </p>
+
+                          )}
+                          
                       </div>
                       <div className="border-r border-b border-gray-300 px-4 py-2 flex items-center justify-center gap-4">
-                        <button className="cursor-pointer flex  gap-4 items-center text-red-900 border p-1 rounded-md">
-                          <TbTrashX className="size-5" />
-                          <span className="font-light hidden">Delete</span>
+                        <button className="cursor-pointer  font-normal flex  gap-4 items-center text-red-900">
+                           Delete
                         </button>
-                        <button className="cursor-pointer flex gap-4 items-center text-gray-900 p-1 border rounded-md">
-                          <RiEditLine className="size-5" />
-                          <span className="font-light hidden">Edit</span>
+                        <button className="cursor-pointer flex gap-4 items-center text-blue-900">
+                           Edit
                         </button>
                       </div>
                     </div>
+                    )}
+
                   </div>  
-                  
             </div>
+            
         </div>
     </div>
   )
