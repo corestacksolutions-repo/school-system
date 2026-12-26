@@ -1,9 +1,12 @@
 
 import { useContext } from "react";
 import { AdminContext } from "../../context/AdminContext";
+import { useNavigate } from "react-router-dom";
 
 const Classes = () => {
   const { adminData, adminToken } = useContext(AdminContext);
+
+  const navigate = useNavigate()
 
   // Temporary sample data
   const classes = [
@@ -34,7 +37,7 @@ const Classes = () => {
         <div className="flex items-center justify-between mb-4">
           <p className="text-lg font-medium">All Classes</p>
 
-          <button className="text-sm font-medium px-4 py-2 rounded bg-[#5F6FFF] text-white hover:bg-blue-900 transition-all">
+          <button onClick={() => navigate('/classes/add-class')} className="text-sm font-medium px-4 py-2 rounded bg-[#5F6FFF] text-white hover:bg-blue-900 transition-all">
             Add Class
           </button>
         </div>

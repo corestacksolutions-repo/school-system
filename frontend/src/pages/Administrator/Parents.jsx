@@ -1,4 +1,5 @@
 import React from 'react'
+import { useNavigate } from 'react-router-dom';
 
 
 const parentsData = [
@@ -60,6 +61,9 @@ const parentsData = [
 
 
 const Parents = () => {
+
+  const navigate = useNavigate()
+
   return (
      <div className=''>
         {/*panel*/}
@@ -68,7 +72,7 @@ const Parents = () => {
                 Teachers
              </div>
 
-             <button className="cursor-pointer bg-blue-800 white rounded px-4 py-2 rounded font-semibold text-sm text-white">
+             <button onClick={() => navigate('/parents/add-parent')} className="cursor-pointer bg-blue-800 white rounded px-4 py-2 rounded font-semibold text-sm text-white">
                 Add new teacher
              </button>
         </div> 
