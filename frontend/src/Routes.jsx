@@ -9,6 +9,10 @@ import TeacherRoutesLayout from './layouts/TeacherRoutesLayout';
 import ParentRoutesLayout from './layouts/ParentRoutesLayout';
 import StudentRoutesLayout from './layouts/StudentRoutesLayout';
 import Dashboard from './pages/Administrator/Dashboard';
+import Classes from './pages/Administrator/Classes';
+import Teachers from './pages/Administrator/Teachers';
+import Students from './pages/Administrator/Students';
+import Parents from './pages/Administrator/Parents';
 
 
 const router = createBrowserRouter([
@@ -28,18 +32,22 @@ const router = createBrowserRouter([
                 path: '/admin-dashboard',
                 Component: Dashboard
             },
-            // {
-            //     path: '/add-doctor',
-            //     Component: AddDoctor
-            // },
-            // {
-            //     path: '/all-appointments',
-            //     Component: AllAppointments
-            // },
-            // {
-            //     path: '/doctors-list',
-            //     Component: DoctorsList
-            // }
+            {
+                path: '/add-classes',
+                Component: Classes
+            },
+            {
+                path: '/add-teacher',
+                Component: Teachers
+            },
+            {
+                path: '/add-student',
+                Component: Students
+            },
+            {
+                path: '/add-parent',
+                Component: Parents
+            }
         ]
     },
 

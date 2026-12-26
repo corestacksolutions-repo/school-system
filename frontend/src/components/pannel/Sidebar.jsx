@@ -51,7 +51,21 @@ const Sidebar = () => {
 
             <nav className='mt-3 flex flex-col gap-5 p-4'>
                 <NavLink 
-                    to='/create-collection'
+                    to='/admin-dashboard'
+                    className='flex items-center justify-between cursor-pointer'
+                >
+                    <p className='text-xl'>
+                        Dashboard
+                    </p>
+
+                    <IoCreate
+                        size={30}
+                        className='text-black'
+                    />  
+                </NavLink>
+
+                <NavLink 
+                    to='/add-teacher'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
@@ -65,7 +79,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/create-collection'
+                    to='/add-parent'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
@@ -80,7 +94,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/create-collection'
+                    to='/add-student'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
@@ -95,7 +109,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink 
-                    to='/create-collection'
+                    to='/add-classes'
                     className='flex items-center justify-between cursor-pointer'
                 >
                     <p className='text-xl'>
