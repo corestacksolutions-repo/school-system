@@ -102,7 +102,7 @@ const Login = () => {
                 )
 
                 if (data.success) {
-                    localStorage.setItem('parentToken', data.studentToken)
+                    localStorage.setItem('studentToken', data.studentToken)
                     setDoctorToken(data.studentToken)
                     navigate('/student-dashboard', {replace: true})
                     console.log(data.studentToken)

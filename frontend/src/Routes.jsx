@@ -4,6 +4,10 @@ import Home from './pages/Home'
 import Layout from './layouts/Layout'
 import NoPageFound from './pages/NoPageFound';
 import Login from './pages/Login';
+import AdminRoutesLayout from './layouts/AdminRoutesLayout';
+import TeacherRoutesLayout from './layouts/TeacherRoutesLayout';
+import ParentRoutesLayout from './layouts/ParentRoutesLayout';
+import StudentRoutesLayout from './layouts/StudentRoutesLayout';
 
 
 const router = createBrowserRouter([
@@ -12,8 +16,87 @@ const router = createBrowserRouter([
         Component: Layout,
         children: [
             {index: true, Component: Home},
-           // {path: '/consultation', Component: ConsultationBooking},
         ]
+    },
+
+    {
+        
+        Component: AdminRoutesLayout,
+        children: [
+            {
+                path: '/',
+                Component: Dashboard
+            },
+            {
+                path: '/add-doctor',
+                Component: AddDoctor
+            },
+            {
+                path: '/all-appointments',
+                Component: AllAppointments
+            },
+            {
+                path: '/doctors-list',
+                Component: DoctorsList
+            }
+        ]
+    },
+
+    {
+        Component: TeacherRoutesLayout,
+        children: [
+            {
+                path: "/teacher-dashboard",
+                Component: DoctorDashboard
+            },
+            {
+                path: '/teacher-appointments',
+                Component: DoctorAppointments
+            },
+            {
+                path: '/teacher-profile',
+                Component: DoctorProfile
+            }
+        ]
+
+    },
+
+    {
+        Component: ParentRoutesLayout,
+        children: [
+            {
+                path: "/parent-dashboard",
+                Component: DoctorDashboard
+            },
+            {
+                path: '/parent-appointments',
+                Component: DoctorAppointments
+            },
+            {
+                path: '/parent-profile',
+                Component: DoctorProfile
+            }
+        ]
+
+    },
+
+    {
+        Component: StudentRoutesLayout,
+        children: [
+            {
+                path: "/student-dashboard",
+                Component: DoctorDashboard
+            },
+            {
+                path: '/student-appointments',
+                Component: DoctorAppointments
+            },
+            {
+                path: '/student-profile',
+                Component: DoctorProfile
+            }
+        ]
+
     },
 
     {path: '*', Component: NoPageFound},
@@ -22,17 +105,7 @@ const router = createBrowserRouter([
         path: 'login',
         Component: Login
     },
-{/**
-    // ✅ Success / Failure routes (outside layout for full-screen UX)
-    {
-        path: "/booking-success",
-        Component: BookingSuccess,
-    },
-    {
-        path: "/booking-failed",
-        Component: BookingFailed,
-    },
-       */}     
+  
     
 ])
 
