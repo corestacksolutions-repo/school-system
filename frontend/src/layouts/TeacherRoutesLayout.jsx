@@ -15,8 +15,9 @@ const { teacherToken } = useContext(TeacherContext)
 
   return (
     <div className="min-h-screen bg-[#F8F9FD]">
-            <PannelNavbar />
-
+            
+            <PannelNavbar/>
+            
             <div className="flex items-start">
                 <Sidebar />
 

@@ -1,6 +1,16 @@
-import {ArrowLeft } from 'lucide-react'
-import React, { useState } from 'react'
+import {ArrowLeft, PlusIcon } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
 import {Link } from 'react-router'
+import { assets } from "../../assets/assets_admin/assets";
+import {
+  UserRound,
+  Users,
+  MapPin,
+  BookOpen,
+  House,
+  Camera,
+  GraduationCap,
+} from "lucide-react";
 const AddParent = () => {
 
   const [formData, setFormData] = useState({
@@ -18,25 +28,28 @@ const AddParent = () => {
       nationalID:''
   })
 
-  {/*hanlde form data */}
+  {/*student profile */}
+  const [studentImg, setStudentImg] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
 
-  const handleFormData = (e)=>{
-      const [name, value] = e.target
-      
-      setFormData(prev=>({
-          ...prev,
-          [name]:value
-      }))
+  useEffect(() => {
+    if (!studentImg) {
+      setImagePreview("");
+      return;
+    }
 
-      console.log(formData)
-  }
+    const objectUrl = URL.createObjectURL(studentImg);
+    setImagePreview(objectUrl);
+
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [studentImg]);
 
 
 
 
   return (
     <div className="flex w-full min-h-[90vh]">
-        <div className="w-full lg:w-[80%] h-fit p-6 rounded m-auto">
+        <div className="w-full lg:w-[80%] h-fit py-6 rounded m-auto">
                 <h1 className="text-center font-bold text-lg text-blue-950 mb-6 ">
                     New Parent
                 </h1>
@@ -46,9 +59,51 @@ const AddParent = () => {
                      Back
                   </Link>
                 {/*form*/}
-                <form action="" className="shadow border border-black/10 rounded p-6">
+                <form action="" className="shadow border border-black/10 rounded px-3 py-6">
+
+
+                   {/* Student Photograph */}
+                  <div className="flex items-center gap-4 mb-8 text-gray-500">
+                  <label htmlFor="student-img" className="cursor-pointer">
+                        <div className="relative">
+                        <img
+                        className="shrink-0 size-15 object-cover bg-gray-100 rounded-full border"
+                        src={imagePreview || assets.upload_area}
+                        alt="Student"
+                        />
+
+                        <div className="absolute bottom-0 right-0 bg-[#5F6FFF] text-white p-1.5 rounded-full">
+                        <Camera size={14} />
+                        </div>
+                        </div>
+                  </label>
+
+                  <input
+                        type="file"
+                        id="student-img"
+                        accept="image/*"
+                        hidden
+                        onChange={(e) => {
+                        const file = e.target.files?.[0];
+
+                        if (file) {
+                        setStudentImg(file);
+                        }
+                        }}
+                  />
+
+                  <div>
+                        <p className="font-medium text-gray-700">
+                        Student Photograph
+                        </p>
+                        <p className="text-sm text-gray-400">
+                        Upload a clear student profile picture.
+                        </p>
+                  </div>
+                  </div> 
+
                     {/*student section */} 
-                    <div className="grid md:grid-cols-2 gap-6 text-gray-600">   
+                    <div className="flex flex-col lg:flex-row gap-6 text-gray-600">   
                       <div className="w-full space-y-4">
                           <fieldset className="flex flex-col gap-2 font-normal tracking-wide ">
                                 <label htmlFor="" className="text-sm">
@@ -175,39 +230,31 @@ const AddParent = () => {
                                       
                                 /> 
                           </fieldset> 
-
-                           <fieldset className="flex flex-col gap-2 font-normal tracking-wide ">
-                                <label htmlFor="" className="text-sm">
-                                    Profile Picture
-                                </label>
-                                <input type="file" 
-                                       accept='image'
-                                       required
-                                      className="border rounded border-black/10 p-2 outline-none focus:outline-none" 
-                                      placeholder=""
-                                      
-                                /> 
-                          </fieldset> 
-
-                           <fieldset className="flex flex-col gap-2 font-normal tracking-wide ">
-                                <label htmlFor="" className="text-sm">
-                                    National ID
-                                </label>
-                                <input type="file" 
-                                       accept='image' 
-                                       required
-                                      className="border rounded border-black/10 p-2 outline-none focus:outline-none" 
-                                      placeholder=""
-                                /> 
-                          </fieldset>  
+                          {/*national id*/}
+                          <div className="relative border border-black/20 h-40 rounded-3xl p-4">
+                              <fieldset className="absolute flex flex-col gap-2 font-normal tracking-wide ">
+                                    <label htmlFor="" className="text-sm font-semibold">
+                                      National ID
+                                    </label>
+                                     <input
+                                          type="file"
+                                          id="student-img"
+                                          accept="image/*"
+                                          className=''    
+                                    />
+                              </fieldset>  
+                          </div>
                     </div>
                 </div>  
 
 
                 {/*form submit */}   
-                <button className="w-full py-2 font-semibold text-white bg-blue-900 hover:bg-blue-950 rounded text-center my-6 ">
-                       Add Now
-                </button>             
+                <div className="flex justify-end w-full">
+                  <button className=" cursor-pointer flex items-center gap-2 w-fit px-4 py-2 text-white bg-blue-900 hover:bg-blue-950 rounded-3xl text-center my-6 ">
+                        <PlusIcon className='size-4'/>   
+                        Add parent
+                  </button>    
+                </div>         
                 </form>
         </div>
     </div>

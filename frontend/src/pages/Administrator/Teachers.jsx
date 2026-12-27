@@ -1,3 +1,4 @@
+import { User, Users } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 
@@ -90,49 +91,70 @@ const Teachers = () => {
             
 
 
-       {/*overview */}
-        <div className="flex gap-4 w-full mb-10">
-              <div className="w-40 h-20 bg-blue-600/10 rounded">
-                   
-              </div>
+      {/* Summary Cards */}
+      <div className="flex flex-wrap gap-3 my-6">
 
-               <div className="w-40 h-20 rounded bg-blue-600/10">
-                   
-              </div>
-
-              <div className="w-40 h-20 rounded bg-blue-600/10">
-                   
-              </div>
+        <div className="hidden lex items-center gap-3 bg-white p-4 min-w-52 rounded border-2 border-gray-100 cursor-pointer hover:scale-105 transition-all">
+          <div className="p-3 bg-blue-50 rounded-lg">
+           { /*<TrendingUp size={28} className="text-blue-500" /> */}
+          </div>
+          <div>
+            <p className="text-xl font-semibold text-gray-600">20</p>
+            <p className="text-gray-400"></p>
+          </div>
         </div>
+
+        <div className="hidden lex items-center gap-3 bg-white p-4 min-w-52 rounded border-2 border-gray-100 cursor-pointer hover:scale-105 transition-all">
+          <div className="p-3 bg-yellow-50 rounded-lg">
+            {/**<Trophy size={28} className="text-yellow-500" />*/}
+          </div>
+          <div>
+            <p className="text-xl font-semibold text-gray-600">Ray</p>
+            <p className="text-gray-400">Best Performer</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-3 bg-white p-4 min-w-52 rounded border-2 border-gray-100 cursor-pointer hover:scale-105 transition-all">
+          <div className="p-3 bg-green-50 rounded-lg">
+            <Users size={28} className="text-green-500" />
+          </div>
+          <div>
+            <p className="text-xl font-semibold text-gray-600">20</p>
+            <p className="text-gray-400">Total Teachers</p>
+          </div>
+        </div>
+
+      </div>
 
         {/*content table*/}
 
         <div className="w-full min-h-80 rounded bg-white">
-           <div class="overflow-x-auto ">
+           <div class="overflow-auto ">
               
 
                {/*list of teachers  */}
                
-               <div className="min-w-[800px] w-full text-sm text-left text-gray-700 border-t border-l border-gray-300 rounded overflow-hidden">
+               <div className="min-w-[800px] lg:max-h-[90vh] w-full text-sm text-left text-gray-700 border  rounded">
                     {/* Header Row */}
                     <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.7fr] bg-gray-100 font-semibold">
-                      <div className="border-r border-b border-gray-300 px-4 py-2">#</div>
-                       <div className="border-r border-b border-gray-300 px-4 py-2">Name </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">ID</div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">Phone</div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">Classes</div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2 text-center">Actions</div>
+                      <div className=" border-b border-gray-500 px-4 py-2 font-semibold">#</div>
+                       <div className=" border-b border-gray-500 px-4 py-2 font-semibold">Name </div>
+                      <div className=" border-b border-gray-500 px-4 py-2 font-semibold">ID</div>
+                      <div className=" border-b border-gray-500 px-4 py-2 font-semibold">Phone</div>
+                      <div className=" border-b border-gray-500 px-4 py-2 font-semibold">Classes</div>
+                      <div className=" border-b border-gray-500 px-4 py-2 text-center font-semibold">Actions</div>
                     </div>
 
                     {/* Data Row */}
-                    {teachersData.map((data)=>
+                    {teachersData.map((data, index)=>
                     <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.7fr] bg-white">
-                      <div className="border-r border-b border-gray-300 px-4 py-2">
-                          {data.id}
+                      <div className=" border-b border-gray-300 px-4 py-2">
+                          {index+1}
                       </div>
-                      <div className="flex gap-3 items-center border-r border-b border-gray-300 px-4 py-2">
-                           <div className="shrink-0 border border-black/20 size-10 rounded-full bg-yellow-600/10">
+                      <div className="flex gap-3 items-center border-b border-gray-300 px-4 py-2">
+                           <div className="flex shrink-0 border border-yellow-600/10 size-10 rounded-full bg-yellow-700/10">
                                {/*<img src="" alt="" className="" />*/}
+                               <User className="m-auto size-5"/>
                                 
                            </div>
                            <div className="flex flex-col">
@@ -144,13 +166,13 @@ const Teachers = () => {
                                 </text> 
                            </div>
                       </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">
+                      <div className=" border-b border-gray-300 px-4 py-2">
                            {data.idNumber}
                       </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">
+                      <div className=" border-b border-gray-300 px-4 py-2">
                            <a href="#" className="">{data.phoneNumber}</a>  
                       </div>
-                      <div className="flex flex-wrap gap-3 border-r border-b border-gray-300 px-4 py-2">
+                      <div className="flex flex-wrap gap-3  border-b border-gray-300 px-4 py-2">
                           {/*classes */}
                           {data.classes.map((item)=>
                             <p className="font-semibold text-xs">
@@ -160,7 +182,7 @@ const Teachers = () => {
                           )}
                           
                       </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2 flex items-center justify-center gap-4">
+                      <div className="border-b border-gray-300 px-4 py-2 flex items-center justify-center gap-4">
                         <button className="cursor-pointer  font-normal flex  gap-4 items-center text-red-900">
                            Delete
                         </button>

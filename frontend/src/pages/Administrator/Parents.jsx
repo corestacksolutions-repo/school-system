@@ -1,3 +1,4 @@
+import { User } from 'lucide-react';
 import React from 'react'
 import { useNavigate } from 'react-router-dom';
 
@@ -79,7 +80,7 @@ const Parents = () => {
 
 
         {/*overview */}
-        <div className="flex gap-4 w-full mb-10">
+        <div className="hidden lex gap-4 w-full mb-10">
               <div className="w-40 h-20 bg-blue-600/10 rounded">
                    
               </div>
@@ -102,26 +103,26 @@ const Parents = () => {
 
                {/*list of teachers  */}
                
-               <div className="min-w-[800px] w-full text-sm text-left text-gray-700 border-t border-l border-gray-300 rounded overflow-hidden">
+               <div className="min-w-[800px] lg:max-h-[90vh] w-full text-sm text-left text-gray-700 border border rounded">
                     {/* Header Row */}
-                    <div className="grid grid-cols-[50px_1fr_1fr_1fr_0.7fr] bg-gray-100 font-semibold">
-                      <div className="border-r border-b border-gray-300 px-4 py-2">#</div>
-                       <div className="border-r border-b border-gray-300 px-4 py-2">Name </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">Phone</div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">Linked Students</div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2 text-center">Actions</div>
+                    <div className="grid grid-cols-[50px_1fr_1fr_1fr_0.7fr] bg-gray-100 font-semibold rounded-t">
+                      <div className="border-b border-gray-500 px-4 py-3">#</div>
+                       <div className=" border-b border-gray-500 px-4 py-3">Name </div>
+                      <div className="border-b border-gray-500 px-4 py-3">Phone</div>
+                      <div className="border-b border-gray-500 px-4 py-3">Linked Students</div>
+                      <div className="border-b border-gray-500 px-4 py-3 text-center">Actions</div>
                     </div>
 
                     {/* Data Row */}
-                    {parentsData.map((data)=>
+                    {parentsData.map((data, index)=>
                     <div key={data.id} className="grid grid-cols-[50px_1fr_1fr_1fr_0.7fr] bg-white">
-                      <div className="border-r border-b border-gray-300 px-4 py-2">
-                          {data.id}
+                      <div className=" border-b border-gray-300 px-4 py-2">
+                          {index + 1}
                       </div>
-                      <div className="flex gap-3 items-center border-r border-b border-gray-300 px-4 py-2">
-                           <div className="shrink-0 size-10 rounded-full bg-blue-600/30">
+                      <div className="flex gap-3 items-center  border-b border-gray-300 px-4 py-2">
+                           <div className="flex shrink-0 size-10 rounded-full border border-black/20">
                                {/*<img src="" alt="" className="" />*/}
-                                
+                                <User className='size-5 m-auto text-gray-500'/>
                            </div>
                            <div className="flex flex-col">
                                <text className="">
@@ -129,10 +130,10 @@ const Parents = () => {
                                </text>
                            </div>
                       </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2">
+                      <div className="border-b border-gray-300 px-4 py-2">
                            <a href="#" className="">{data.phone}</a>  
                       </div>
-                      <div className="flex flex-wrap gap-3 border-r border-b border-gray-300 px-4 py-2">
+                      <div className="flex flex-wrap gap-3 border-b border-gray-300 px-4 py-2">
                           {/*linked students */}
                           {data.students.map((item)=>
                            <div key={item.id}  className="">
@@ -147,8 +148,8 @@ const Parents = () => {
                           )}
                           
                       </div>
-                      <div className="border-r border-b border-gray-300 px-4 py-2 flex items-center justify-center gap-4">
-                        <button className="hidden cursor-pointer  font-normal flex  gap-4 items-center text-red-900">
+                      <div className="border-b border-gray-300 px-4 py-2 flex items-center justify-center gap-4">
+                        <button className="cursor-pointer  font-normal flex  gap-4 items-center text-red-900">
                            Delete
                         </button>
                         <button className="cursor-pointer flex gap-4 items-center text-blue-900">

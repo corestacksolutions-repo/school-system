@@ -19,6 +19,8 @@ import AddStudent from './pages/Administrator/AddStudent';
 import AddParent from './pages/Administrator/AddParent';
 
 import TDashboard from './pages/Teacher/Dashboard';
+import SDashboard from './pages/student/Dashboard';
+import PDashboard from './pages/parent/Dashboard';
 
 
 const router = createBrowserRouter([
@@ -87,10 +89,10 @@ const router = createBrowserRouter([
     {
         Component: ParentRoutesLayout,
         children: [
-            // {
-            //     path: "/parent-dashboard",
-            //     Component: DoctorDashboard
-            // },
+            {
+                path: "/parent-dashboard",
+                Component: PDashboard
+            },
             // {
             //     path: '/parent-appointments',
             //     Component: DoctorAppointments
@@ -106,10 +108,10 @@ const router = createBrowserRouter([
     {
         Component: StudentRoutesLayout,
         children: [
-            // {
-            //     path: "/student-dashboard",
-            //     Component: DoctorDashboard
-            // },
+             {
+                path: "/student-dashboard",
+                Component: SDashboard
+             },
             // {
             //     path: '/student-appointments',
             //     Component: DoctorAppointments

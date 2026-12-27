@@ -3,6 +3,7 @@ import React from 'react'
 import {Link } from 'react-router'
 const AddTeacher = () => {
   return (
+    
     <div className="flex w-full min-h-[90vh]">
         <div className="w-full lg:w-[80%] h-fit p-6 rounded m-auto">
                 <h1 className="text-center font-bold text-lg text-blue-950 mb-6 ">
