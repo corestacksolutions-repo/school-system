@@ -153,9 +153,9 @@ export default function Dashboard({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      <div className="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen bg-white border-x border-slate-200 shadow-sm">
-        {/* Left Navigation Sidebar */}
+    <div className="min-h-screen text-slate-800">
+      <div className="w-full mx-auto flex flex-col lg:flex-row min-h-screen bg-white shadow-sm">
+        {/* Left Navigation Sidebar 
         <aside className="w-full lg:w-64 shrink-0 bg-blue-950 text-white flex flex-col">
           <div className="px-6 pt-8 pb-6 flex flex-col items-center text-center border-b border-blue-900">
             <div className="w-28 h-28 rounded-full border-4 border-white/90 bg-blue-900 overflow-hidden flex items-center justify-center shadow-md mb-4">
@@ -208,9 +208,9 @@ export default function Dashboard({
             Registered {profile.registeredDate}
           </div>
         </aside>
-
+          */}
         {/* Main Content Grid */}
-        <main className="flex-1 bg-slate-50 p-5 sm:p-6">
+        <main className="flex-1">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
             {/* Center Column: Parent Information + Contact & Address */}
             <div className="xl:col-span-7 space-y-5">

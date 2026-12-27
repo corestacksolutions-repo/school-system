@@ -14,18 +14,16 @@ const { teacherToken } = useContext(TeacherContext)
     // }
 
   return (
-    <div className="min-h-screen bg-[#F8F9FD]">
+    <div className="w-full flex items-start min-h-screen bg-[#F8F9FD]">
+            <Sidebar />
             
-            <PannelNavbar/>
-            
-            <div className="flex items-start">
-                <Sidebar />
-
+            <div className="w-full">
+                <PannelNavbar/>
                 <main className="flex-1 min-w-0 px-4 sm:px-10 py-3">
                     <Outlet />
                 </main>
             </div>
-        </div>
+    </div>
   )
 }
 

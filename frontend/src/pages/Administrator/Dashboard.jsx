@@ -119,7 +119,7 @@ const Dashboard = () => {
   ];
 
   return (
-    <div className="m-5">
+    <div className="">
 
       {/* Dashboard Summary */}
       <div className="flex flex-wrap gap-3">
@@ -147,8 +147,8 @@ const Dashboard = () => {
       </div>
 
       {/* Top Underperformers */}
-      <div className="w-full max-w-6xl m-5">
-        <p className="mb-3 text-lg font-medium">
+      <div className="w-full my-5">
+        <p className="mb-3 text-lg font-medium text-blue-950 ">
           Top 10 Underperformers
         </p>
 
