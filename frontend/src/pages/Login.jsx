@@ -58,23 +58,25 @@ const Login = () => {
                 
                 console.log(data, data.token)
             }else if (userState === 'Teacher') {
-                console.log(`Submitting as a Teacher`)
-                console.log(payload)
+                // console.log(`Submitting as a Teacher`)
+                // console.log(payload)
 
-                const {
-                    data
-                } = await axios.post(backendUrl+`/api/teacher/login`,
-                    payload
-                )
+                // const {
+                //     data
+                // } = await axios.post(backendUrl+`/api/teacher/login`,
+                //     payload
+                // )
 
-                if (data.success) {
-                    localStorage.setItem('teacherToken', data.teacherToken)
-                    setDoctorToken(data.teacherToken)
-                    navigate('/teacher-dashboard', {replace: true})
-                    console.log(data.teacherToken)
-                }else {
-                    // toast.error(data.message)
-                }
+                // if (data.success) {
+                //     localStorage.setItem('teacherToken', data.teacherToken)
+                //     setDoctorToken(data.teacherToken)
+                //     navigate('/teacher-dashboard', {replace: true})
+                //     console.log(data.teacherToken)
+                // }else {
+                //     // toast.error(data.message)
+                // }
+
+                navigate('/teacher-dashboard')
             }else if (useState === 'Parent') {
                 console.log(`Submitting as a Parent`)
                 console.log(payload)

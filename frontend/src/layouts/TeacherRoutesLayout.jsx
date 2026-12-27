@@ -9,9 +9,9 @@ const TeacherRoutesLayout = () => {
 
 const { teacherToken } = useContext(TeacherContext)
 
-    if (!teacherToken) {
-        return <Navigate to="/login" replace />
-    }
+    // if (!teacherToken) {
+    //     return <Navigate to="/login" replace />
+    // }
 
   return (
     <div className="min-h-screen bg-[#F8F9FD]">

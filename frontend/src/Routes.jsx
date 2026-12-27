@@ -18,6 +18,8 @@ import AddTeacher from './pages/Administrator/AddTeacher';
 import AddStudent from './pages/Administrator/AddStudent';
 import AddParent from './pages/Administrator/AddParent';
 
+import TDashboard from './pages/Teacher/Dashboard';
+
 
 const router = createBrowserRouter([
     {
@@ -74,18 +76,10 @@ const router = createBrowserRouter([
     {
         Component: TeacherRoutesLayout,
         children: [
-            // {
-            //     path: "/teacher-dashboard",
-            //     Component: DoctorDashboard
-            // },
-            // {
-            //     path: '/teacher-appointments',
-            //     Component: DoctorAppointments
-            // },
-            // {
-            //     path: '/teacher-profile',
-            //     Component: DoctorProfile
-            // }
+            {
+                path: "/teacher-dashboard",
+                Component: TDashboard
+            }
         ]
 
     },
