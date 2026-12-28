@@ -1,7 +1,11 @@
 import { useContext, useState } from "react"
 import { AppContext } from "../context/AppContext"
 import { useNavigate } from "react-router-dom"
-
+import axios from 'axios'
+import { AdminContext } from "../context/AdminContext"
+import { ParentContext } from "../context/ParentContext"
+import { StudentContext } from "../context/StudentContext"
+import { TeacherContext } from "../context/TeacherContext"
 
 const Login = () => {
     const [formData, setFormData] = useState({
@@ -10,8 +14,25 @@ const Login = () => {
     })
 
     const {
-        userState
+        userState,
+        backendUrl
     } = useContext(AppContext)
+
+    const {
+        setAdminToken
+    } = useContext(AdminContext)
+
+    const {
+        setParentToken
+    } = useContext(ParentContext)
+
+    const {
+        setStudentToken
+    } = useContext(StudentContext)
+
+    const {
+        setTeacherToken
+    } = useContext(TeacherContext)
 
     const navigate = useNavigate()
 
@@ -36,47 +57,50 @@ const Login = () => {
 
             console.log(payload)
 
+            console.log(userState)
+            console.log(backendUrl)
+
             if (userState === 'Admin') {
                 console.log(`Submitting as Admin`)
 
-                // const {
-                //     data
-                // } = await axios.post(backendUrl+`/api/admin/login`, 
-                //     payload
-                // )
-                // console.log(data)
+                const {
+                    data
+                } = await axios.post(backendUrl+`/api/admin/login`, 
+                    payload
+                )
+                console.log(data)
                 
-                // if (data.success) {
-                //     localStorage.setItem('adminToken', data.token)
-                //     setAdminToken(data.token)
-                //     navigate('/', {replace: true})
-                // }else {
-                //     // toast.error(data.message)
-                // }
+                if (data.success) {
+                    localStorage.setItem('adminToken', data.token)
+                    setAdminToken(data.token)
+                    navigate('/admin-dashboard', {replace: true})
+                }else {
+                    toast.error(data.message)
+                }
 
-                navigate('/admin-dashboard')
+                // navigate('/admin-dashboard')
                 
                 console.log(data, data.token)
             }else if (userState === 'Teacher') {
-                // console.log(`Submitting as a Teacher`)
-                // console.log(payload)
+                console.log(`Submitting as a Teacher`)
+                console.log(payload)
 
-                // const {
-                //     data
-                // } = await axios.post(backendUrl+`/api/teacher/login`,
-                //     payload
-                // )
+                const {
+                    data
+                } = await axios.post(backendUrl+`/api/teacher/login`,
+                    payload
+                )
 
-                // if (data.success) {
-                //     localStorage.setItem('teacherToken', data.teacherToken)
-                //     setDoctorToken(data.teacherToken)
-                //     navigate('/teacher-dashboard', {replace: true})
-                //     console.log(data.teacherToken)
-                // }else {
-                //     // toast.error(data.message)
-                // }
+                if (data.success) {
+                    localStorage.setItem('teacherToken', data.teacherToken)
+                    setTeacherToken(data.teacherToken)
+                    navigate('/teacher-dashboard', {replace: true})
+                    console.log(data.teacherToken)
+                }else {
+                    toast.error(data.message)
+                }
 
-                navigate('/teacher-dashboard')
+                // navigate('/teacher-dashboard')
             }else if (useState === 'Parent') {
                 console.log(`Submitting as a Parent`)
                 console.log(payload)
@@ -89,11 +113,11 @@ const Login = () => {
 
                 if (data.success) {
                     localStorage.setItem('parentToken', data.parentToken)
-                    setDoctorToken(data.parentToken)
+                    setParentToken(data.parentToken)
                     navigate('/parent-dashboard', {replace: true})
                     console.log(data.parentToken)
                 }else {
-                    // toast.error(data.message)
+                    toast.error(data.message)
                 }
             }else if (useState === 'Student') {
                 console.log(`Submitting as a Student`)
@@ -107,17 +131,17 @@ const Login = () => {
 
                 if (data.success) {
                     localStorage.setItem('studentToken', data.studentToken)
-                    setDoctorToken(data.studentToken)
+                    setStudentToken(data.studentToken)
                     navigate('/student-dashboard', {replace: true})
                     console.log(data.studentToken)
                 }else {
-                    // toast.error(data.message)
+                    toast.error(data.message)
                 }
             }else {
                 navigate('/')
             }
         } catch (error) {
-            // toast.error(error.message)
+            toast.error(error.message)
         }
     }
 

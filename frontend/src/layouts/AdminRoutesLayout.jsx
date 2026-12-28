@@ -7,11 +7,11 @@ import { AdminContext } from '../context/AdminContext'
 
 const AdminRoutesLayout = () => {
 
-// const { adminToken } = useContext(AdminContext)
+const { adminToken } = useContext(AdminContext)
 
-    // if (!adminToken) {
-    //     return <Navigate to="/login" replace />
-    // }
+    if (!adminToken) {
+        return <Navigate to="/login" replace />
+    }
 
   return (
     <div className="min-h-screen bg-[#F8F9FD]">
