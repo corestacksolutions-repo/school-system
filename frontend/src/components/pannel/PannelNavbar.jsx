@@ -29,11 +29,11 @@ const PannelNavbar = () => {
         studentToken && localStorage.removeItem('studentToken')
     }
   return (
-    <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b bg-white'>
+    <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b border-gray-200 bg-white'>
       <div className="flex items-center gap-2 text-xs">
           <div className="flex gap-2 items-center leading-tight">
               <div className="size-10 font-semibold flex items-center justify-center p-2 rounded-full bg-yellow-700">
-                <p className="m-auto text-white">P</p>
+                <p className="m-auto text-white font-bold">P</p>
               </div>
 
 

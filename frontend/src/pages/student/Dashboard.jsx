@@ -139,63 +139,9 @@ export default function StudentPortalProfile({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row min-h-screen bg-white border-x border-slate-200 shadow-sm">
-        {/* Left Navigation Sidebar (Workday-inspired) */}
-        <aside className="w-full lg:w-64 shrink-0 bg-blue-950 text-white flex flex-col">
-          {/* Student Avatar & Identity */}
-          <div className="px-6 pt-8 pb-6 flex flex-col items-center text-center border-b border-blue-900">
-            <div className="w-28 h-28 rounded-full border-4 border-white/90 bg-blue-900 overflow-hidden flex items-center justify-center shadow-md mb-4">
-              {profile.profilePicture ? (
-                <img
-                  src={profile.profilePicture}
-                  alt={fullName}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <GraduationCap className="w-12 h-12 text-blue-200" />
-              )}
-            </div>
-
-            <h1 className="text-lg font-bold tracking-tight text-white">
-              {fullName}
-            </h1>
-            <p className="text-xs text-blue-200 mt-1">
-              {profile.className} · {profile.id}
-            </p>
-
-            <span className="mt-3 inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-yellow-700 text-white">
-              {profile.status} Student
-            </span>
-          </div>
-
-          {/* Sidebar Nav */}
-          <nav className="flex-1 py-4 px-3 space-y-1">
-            {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-              const isActive = activeNav === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => handleNavClick(id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-md text-sm font-medium transition-colors ${
-                    isActive
-                      ? "bg-blue-800 text-white border-l-4 border-yellow-700"
-                      : "text-blue-100 hover:bg-blue-900/70 hover:text-white border-l-4 border-transparent"
-                  }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </nav>
-
-          <div className="p-4 border-t border-blue-900 text-[11px] text-blue-300">
-            Admitted {profile.admissionYear}
-          </div>
-        </aside>
 
         {/* Main Content Grid */}
-        <main className="flex-1 bg-slate-50 p-5 sm:p-6">
+        <main className="flex-1">
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
             {/* Center Column: Student Info + Parent Details */}
             <div className="xl:col-span-7 space-y-5">
