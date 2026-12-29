@@ -12,8 +12,8 @@ dotenv.config()
 const app = express()
 const PORT = process.env.PORT || 4000
 
-// connectDB()
-// await connectCloudinary()
+connectDB()
+await connectCloudinary()
 
 
 const frontendOrigins = [

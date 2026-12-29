@@ -5,24 +5,27 @@ import { toast } from "react-toastify";
 import axios from "axios";
 import {
   School,
-  Users,
   BookOpen,
   GraduationCap,
 } from "lucide-react";
+import { AppContext } from "../../context/AppContext";
 
 const AddClass = () => {
-  const { backendUrl, adminToken } = useContext(AdminContext);
+  const { adminToken } = useContext(AdminContext);
+  const {
+    backendUrl
+  } = useContext(AppContext)
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     schoolLevel: "Secondary",
     className: "",
-    initialStudentCount: 0,
     subjects: [],
-  });
+  };
 
-  // Example subjects - these can eventually come from the database
+  const [formData, setFormData] = useState(initialFormData);
+
   const availableSubjects = [
     "English",
     "Chichewa",
@@ -44,11 +47,15 @@ const AddClass = () => {
     "Environmental Studies",
   ];
 
-  // Generate class options depending on school level
   const classOptions =
     formData.schoolLevel === "Primary"
       ? Array.from({ length: 8 }, (_, i) => `Standard ${i + 1}`)
       : Array.from({ length: 4 }, (_, i) => `Form ${i + 1}`);
+
+  const inputClass =
+    "border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:border-[#5F6FFF] transition-colors";
+
+  const labelClass = "text-sm font-medium text-gray-600";
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -62,7 +69,6 @@ const AddClass = () => {
     }));
   };
 
-  // Handle multiple subject selection
   const handleSubjectChange = (subject) => {
     setFormData((prev) => {
       const alreadySelected = prev.subjects.includes(subject);
@@ -87,22 +93,17 @@ const AddClass = () => {
       return toast.error("Please select at least one subject.");
     }
 
-    if (Number(formData.initialStudentCount) < 0) {
-      return toast.error("Student count cannot be negative.");
-    }
-
     try {
       setIsSubmitting(true);
 
       const payload = {
         schoolLevel: formData.schoolLevel,
         className: formData.className,
-        initialStudentCount: Number(formData.initialStudentCount),
         subjects: formData.subjects,
       };
 
       const { data } = await axios.post(
-        backendUrl + "/api/admin/add-class",
+        `${backendUrl}/api/admin/add-class`,
         payload,
         {
           headers: {
@@ -111,23 +112,19 @@ const AddClass = () => {
         }
       );
 
+      console.log(data)
+
       if (data.success) {
         toast.success(data.message || "Class created successfully!");
-
-        setFormData({
-          schoolLevel: "Secondary",
-          className: "",
-          initialStudentCount: 0,
-          subjects: [],
-        });
+        setFormData(initialFormData);
       } else {
         toast.error(data.message || "Unable to create class.");
       }
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-        error.message ||
-        "Something went wrong."
+          error.message ||
+          "Something went wrong."
       );
     } finally {
       setIsSubmitting(false);
@@ -138,7 +135,7 @@ const AddClass = () => {
     <form onSubmit={handleSubmit} className="m-5 w-full">
       <p className="mb-3 text-lg font-medium">Create New Class</p>
 
-      <div className="bg-white px-8 py-8 border rounded w-full max-w-4xl max-h-[85vh] overflow-y-auto">
+      <div className="bg-white px-8 py-8 border rounded-lg w-full max-w-4xl max-h-[85vh] overflow-y-auto">
 
         {/* Class Information */}
         <div className="mb-8">
@@ -150,16 +147,14 @@ const AddClass = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
-
-            {/* School Level */}
             <div className="flex flex-col gap-1">
-              <label>School Level</label>
+              <label className={labelClass}>School Level</label>
 
               <select
                 name="schoolLevel"
                 value={formData.schoolLevel}
                 onChange={handleInputChange}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               >
                 <option value="Primary">Primary School</option>
@@ -167,15 +162,14 @@ const AddClass = () => {
               </select>
             </div>
 
-            {/* Class Name */}
             <div className="flex flex-col gap-1">
-              <label>Class / Level</label>
+              <label className={labelClass}>Class / Level</label>
 
               <select
                 name="className"
                 value={formData.className}
                 onChange={handleInputChange}
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 required
               >
                 <option value="">Select Class</option>
@@ -187,36 +181,6 @@ const AddClass = () => {
                 ))}
               </select>
             </div>
-
-          </div>
-        </div>
-
-        {/* Student Count */}
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-4">
-            <Users size={19} className="text-[#5F6FFF]" />
-            <p className="font-medium text-gray-700">
-              Initial Student Population
-            </p>
-          </div>
-
-          <div className="max-w-md flex flex-col gap-1 text-gray-600">
-            <label>Number of Students Currently Enrolled</label>
-
-            <input
-              type="number"
-              name="initialStudentCount"
-              min="0"
-              value={formData.initialStudentCount}
-              onChange={handleInputChange}
-              className="border rounded px-3 py-2"
-              required
-            />
-
-            <p className="text-xs text-gray-400 mt-1">
-              This is the initial count during school setup. Future
-              enrollments should update the class population automatically.
-            </p>
           </div>
         </div>
 
@@ -229,7 +193,7 @@ const AddClass = () => {
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
             <p className="text-sm text-gray-400">
               Select the subjects taught in this class.
             </p>
@@ -279,7 +243,6 @@ const AddClass = () => {
             {isSubmitting ? "Creating Class..." : "Create Class"}
           </button>
         </div>
-
       </div>
     </form>
   );

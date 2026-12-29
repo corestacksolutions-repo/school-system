@@ -1,5 +1,5 @@
 
-import { useContext, useState, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { assets } from "../../assets/assets_admin/assets";
 import { toast } from "react-toastify";
 import { AdminContext } from "../../context/AdminContext";
@@ -12,16 +12,27 @@ import {
   House,
   Camera,
   GraduationCap,
+  LockKeyhole,
+  Mail,
+  Trash2,
+  FileImage,
 } from "lucide-react";
+import { AppContext } from "../../context/AppContext";
 
 const AddStudent = () => {
-  const { backendUrl, adminToken } = useContext(AdminContext);
+  const { adminToken } = useContext(AdminContext);
+  const {
+    backendUrl
+  } = useContext(AppContext)
 
   const [studentImg, setStudentImg] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [formData, setFormData] = useState({
+  const initialFormData = {
     name: "",
+    email: "",
+    password: "",
     gender: "Male",
     dob: "",
     admissionYear: new Date().getFullYear(),
@@ -39,9 +50,10 @@ const AddStudent = () => {
     accommodationType: "Day Scholar",
     hostel: "",
     roomNumber: "",
-  });
+  };
 
-  // Available subjects - adjust these to match the school's curriculum
+  const [formData, setFormData] = useState(initialFormData);
+
   const availableSubjects = [
     "English",
     "Chichewa",
@@ -58,15 +70,7 @@ const AddStudent = () => {
     "Bible Knowledge",
   ];
 
-  // Available classes - adjust according to the school's structure
-  const availableClasses = [
-    "Form 1",
-    "Form 2",
-    "Form 3",
-    "Form 4",
-  ];
-
-  const [imagePreview, setImagePreview] = useState("");
+  const availableClasses = ["Form 1", "Form 2", "Form 3", "Form 4"];
 
   useEffect(() => {
     if (!studentImg) {
@@ -80,7 +84,6 @@ const AddStudent = () => {
     return () => URL.revokeObjectURL(objectUrl);
   }, [studentImg]);
 
-  // Handle regular form inputs
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
@@ -90,7 +93,26 @@ const AddStudent = () => {
     }));
   };
 
-  // Handle subject selection
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please select a valid image file.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image size must not exceed 5MB.");
+      e.target.value = "";
+      return;
+    }
+
+    setStudentImg(file);
+  };
+
   const handleSubjectChange = (subject) => {
     setFormData((prev) => {
       const alreadySelected = prev.subjects.includes(subject);
@@ -104,12 +126,15 @@ const AddStudent = () => {
     });
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!studentImg) {
       return toast.error("Please upload a student photograph.");
+    }
+
+    if (formData.password.length < 8) {
+      return toast.error("Student password must be at least 8 characters.");
     }
 
     if (formData.subjects.length < 6) {
@@ -130,21 +155,23 @@ const AddStudent = () => {
 
       payload.append("image", studentImg);
 
-      // Student information
-      payload.append("name", formData.name);
+      // Student information and login credentials
+      payload.append("name", formData.name.trim());
+      payload.append("email", formData.email.trim());
+      payload.append("password", formData.password);
       payload.append("gender", formData.gender);
       payload.append("dob", formData.dob);
       payload.append("admissionYear", formData.admissionYear);
       payload.append("className", formData.className);
       payload.append("subjects", JSON.stringify(formData.subjects));
 
-      // Parent / guardian information
+      // Parent / guardian contact information
       payload.append(
         "parent",
         JSON.stringify({
-          name: formData.parentName,
-          phone: formData.parentPhone,
-          email: formData.parentEmail,
+          name: formData.parentName.trim(),
+          phone: formData.parentPhone.trim(),
+          email: formData.parentEmail.trim(),
         })
       );
 
@@ -152,9 +179,9 @@ const AddStudent = () => {
       payload.append(
         "residence",
         JSON.stringify({
-          address: formData.address,
-          homeDistrict: formData.homeDistrict,
-          homeVillage: formData.homeVillage,
+          address: formData.address.trim(),
+          homeDistrict: formData.homeDistrict.trim(),
+          homeVillage: formData.homeVillage.trim(),
         })
       );
 
@@ -165,17 +192,17 @@ const AddStudent = () => {
           type: formData.accommodationType,
           hostel:
             formData.accommodationType === "Boarding"
-              ? formData.hostel
+              ? formData.hostel.trim()
               : "",
           roomNumber:
             formData.accommodationType === "Boarding"
-              ? formData.roomNumber
+              ? formData.roomNumber.trim()
               : "",
         })
       );
 
       const { data } = await axios.post(
-        backendUrl + "/api/admin/add-student",
+        `${backendUrl}/api/admin/add-student`,
         payload,
         {
           headers: {
@@ -185,88 +212,101 @@ const AddStudent = () => {
       );
 
       if (data.success) {
-        toast.success(data.message || "Student registered successfully!");
+        toast.success(data.message || "Student enrolled successfully!");
 
-        // Reset form
         setStudentImg(null);
-
         setFormData({
-          name: "",
-          gender: "Male",
-          dob: "",
+          ...initialFormData,
           admissionYear: new Date().getFullYear(),
-          className: "",
-          subjects: [],
-
-          parentName: "",
-          parentPhone: "",
-          parentEmail: "",
-
-          address: "",
-          homeDistrict: "",
-          homeVillage: "",
-
-          accommodationType: "Day Scholar",
-          hostel: "",
-          roomNumber: "",
         });
+
+        const imageInput = document.getElementById("student-image");
+        if (imageInput) imageInput.value = "";
       } else {
-        toast.error(data.message || "Unable to register student.");
+        toast.error(data.message || "Unable to enrol student.");
       }
     } catch (error) {
       toast.error(
         error.response?.data?.message ||
-        error.message ||
-        "Something went wrong."
+          error.message ||
+          "Something went wrong."
       );
     } finally {
       setIsSubmitting(false);
     }
   };
 
+  const inputClass =
+    "border border-gray-300 rounded-lg px-3 py-2.5 outline-none focus:border-[#5F6FFF] transition-colors";
+
+  const labelClass = "text-sm font-medium text-gray-600";
+
   return (
     <form onSubmit={handleSubmit} className="m-5 w-full">
       <p className="mb-3 text-lg font-medium">Enroll New Student</p>
 
-      <div className="bg-white px-8 py-8 border rounded w-full max-w-5xl max-h-[85vh] overflow-y-auto">
+      <div className="bg-white px-8 py-8 border rounded-lg w-full max-w-5xl max-h-[85vh] overflow-y-auto">
 
         {/* Student Photograph */}
-        <div className="flex items-center gap-4 mb-8 text-gray-500">
-          <label htmlFor="student-img" className="cursor-pointer">
-            <div className="relative">
-              <img
-                className="w-20 h-20 object-cover bg-gray-100 rounded-full border"
-                src={imagePreview || assets.upload_area}
-                alt="Student"
-              />
-
-              <div className="absolute bottom-0 right-0 bg-[#5F6FFF] text-white p-1.5 rounded-full">
-                <Camera size={14} />
-              </div>
-            </div>
-          </label>
-
-          <input
-            type="file"
-            id="student-img"
-            accept="image/*"
-            hidden
-            onChange={(e) => {
-              const file = e.target.files?.[0];
-
-              if (file) {
-                setStudentImg(file);
-              }
-            }}
-          />
-
-          <div>
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <Camera size={19} className="text-[#5F6FFF]" />
             <p className="font-medium text-gray-700">
               Student Photograph
             </p>
-            <p className="text-sm text-gray-400">
-              Upload a clear student profile picture.
-            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-5 border border-gray-200 rounded-xl p-5 bg-gray-50">
+            <div className="w-28 h-28 rounded-xl overflow-hidden border bg-white flex items-center justify-center shrink-0">
+              <img
+                src={imagePreview || assets.upload_area}
+                alt="Student preview"
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div className="flex-1 text-center sm:text-left">
+              <p className="font-medium text-gray-700">
+                Upload student profile picture
+              </p>
+              <p className="text-sm text-gray-400 mt-1">
+                Choose a clear photograph of the student. JPG, PNG or WebP,
+                maximum 5MB.
+              </p>
+
+              <div className="flex flex-wrap justify-center sm:justify-start gap-3 mt-4">
+                <label
+                  htmlFor="student-image"
+                  className="flex items-center gap-2 bg-[#5F6FFF] text-white px-4 py-2 rounded-lg text-sm cursor-pointer hover:bg-blue-900 transition-all"
+                >
+                  <FileImage size={16} />
+                  {studentImg ? "Change Photograph" : "Choose Photograph"}
+                </label>
+
+                {studentImg && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setStudentImg(null);
+                      const input = document.getElementById("student-image");
+                      if (input) input.value = "";
+                    }}
+                    className="flex items-center gap-2 border border-red-200 text-red-500 px-4 py-2 rounded-lg text-sm hover:bg-red-50 transition-all"
+                  >
+                    <Trash2 size={16} />
+                    Remove
+                  </button>
+                )}
+              </div>
+
+              <input
+                id="student-image"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hidden
+                onChange={handleImageChange}
+              />
+            </div>
           </div>
         </div>
 
@@ -280,11 +320,10 @@ const AddStudent = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
-
             <div className="flex flex-col gap-1">
-              <label>Student's Full Name</label>
+              <label className={labelClass}>Student's Full Name</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="text"
                 name="name"
                 placeholder="Enter full name"
@@ -295,9 +334,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Gender</label>
+              <label className={labelClass}>Gender</label>
               <select
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 name="gender"
                 value={formData.gender}
                 onChange={handleInputChange}
@@ -309,9 +348,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Date of Birth</label>
+              <label className={labelClass}>Date of Birth</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="date"
                 name="dob"
                 required
@@ -321,9 +360,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Admission Year</label>
+              <label className={labelClass}>Admission Year</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="number"
                 name="admissionYear"
                 min="2000"
@@ -335,9 +374,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Class / Form</label>
+              <label className={labelClass}>Class / Form</label>
               <select
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 name="className"
                 value={formData.className}
                 onChange={handleInputChange}
@@ -351,7 +390,64 @@ const AddStudent = () => {
                 ))}
               </select>
             </div>
+          </div>
+        </div>
 
+        {/* Student Login Credentials */}
+        <div className="mb-8">
+          <div className="flex items-center gap-2 mb-4">
+            <LockKeyhole size={19} className="text-[#5F6FFF]" />
+            <p className="font-medium text-gray-700">
+              Student Login Credentials
+            </p>
+          </div>
+
+          <p className="text-sm text-gray-400 mb-4">
+            These credentials will be used by the student to access their
+            personal dashboard.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
+            <div className="flex flex-col gap-1">
+              <label className={labelClass}>Student Email Address</label>
+              <div className="relative">
+                <Mail
+                  size={17}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                />
+                <input
+                  className={`${inputClass} w-full pl-10`}
+                  type="email"
+                  name="email"
+                  placeholder="student@example.com"
+                  required
+                  autoComplete="off"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-1">
+              <label className={labelClass}>Account Password</label>
+              <div className="relative">
+                <LockKeyhole
+                  size={17}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                />
+                <input
+                  className={`${inputClass} w-full pl-10`}
+                  type="password"
+                  name="password"
+                  placeholder="Minimum 8 characters"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  value={formData.password}
+                  onChange={handleInputChange}
+                />
+              </div>
+            </div>
           </div>
         </div>
 
@@ -359,9 +455,7 @@ const AddStudent = () => {
         <div className="mb-8">
           <div className="flex items-center gap-2 mb-2">
             <BookOpen size={19} className="text-[#5F6FFF]" />
-            <p className="font-medium text-gray-700">
-              Subject Selection
-            </p>
+            <p className="font-medium text-gray-700">Subject Selection</p>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -399,10 +493,7 @@ const AddStudent = () => {
                     onChange={() => handleSubjectChange(subject)}
                     className="w-4 h-4 accent-[#5F6FFF]"
                   />
-
-                  <span className="text-sm text-gray-600">
-                    {subject}
-                  </span>
+                  <span className="text-sm text-gray-600">{subject}</span>
                 </label>
               );
             })}
@@ -426,11 +517,10 @@ const AddStudent = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
-
             <div className="flex flex-col gap-1">
-              <label>Parent / Guardian Name</label>
+              <label className={labelClass}>Parent / Guardian Name</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="text"
                 name="parentName"
                 placeholder="Enter parent or guardian name"
@@ -441,9 +531,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Contact Number</label>
+              <label className={labelClass}>Contact Number</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="tel"
                 name="parentPhone"
                 placeholder="e.g. +265 99 123 4567"
@@ -454,9 +544,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1 md:col-span-2">
-              <label>Email Address (Optional)</label>
+              <label className={labelClass}>Email Address (Optional)</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="email"
                 name="parentEmail"
                 placeholder="Enter parent email address"
@@ -464,7 +554,6 @@ const AddStudent = () => {
                 onChange={handleInputChange}
               />
             </div>
-
           </div>
         </div>
 
@@ -478,11 +567,10 @@ const AddStudent = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-600">
-
             <div className="flex flex-col gap-1 md:col-span-2">
-              <label>Residential Address</label>
+              <label className={labelClass}>Residential Address</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="text"
                 name="address"
                 placeholder="Enter current residential address"
@@ -492,9 +580,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Home District</label>
+              <label className={labelClass}>Home District</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="text"
                 name="homeDistrict"
                 placeholder="e.g. Blantyre"
@@ -504,9 +592,9 @@ const AddStudent = () => {
             </div>
 
             <div className="flex flex-col gap-1">
-              <label>Home Village</label>
+              <label className={labelClass}>Home Village</label>
               <input
-                className="border rounded px-3 py-2"
+                className={inputClass}
                 type="text"
                 name="homeVillage"
                 placeholder="Enter home village"
@@ -514,7 +602,6 @@ const AddStudent = () => {
                 onChange={handleInputChange}
               />
             </div>
-
           </div>
         </div>
 
@@ -528,10 +615,9 @@ const AddStudent = () => {
           </div>
 
           <div className="flex flex-col gap-1 text-gray-600">
-            <label>Accommodation Type</label>
-
+            <label className={labelClass}>Accommodation Type</label>
             <select
-              className="border rounded px-3 py-2 max-w-md"
+              className={`${inputClass} max-w-md`}
               name="accommodationType"
               value={formData.accommodationType}
               onChange={handleInputChange}
@@ -543,11 +629,10 @@ const AddStudent = () => {
 
           {formData.accommodationType === "Boarding" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-gray-600">
-
               <div className="flex flex-col gap-1">
-                <label>Hostel</label>
+                <label className={labelClass}>Hostel</label>
                 <input
-                  className="border rounded px-3 py-2"
+                  className={inputClass}
                   type="text"
                   name="hostel"
                   placeholder="Enter hostel name"
@@ -558,9 +643,9 @@ const AddStudent = () => {
               </div>
 
               <div className="flex flex-col gap-1">
-                <label>Room Number</label>
+                <label className={labelClass}>Room Number</label>
                 <input
-                  className="border rounded px-3 py-2"
+                  className={inputClass}
                   type="text"
                   name="roomNumber"
                   placeholder="Enter room number"
@@ -569,7 +654,6 @@ const AddStudent = () => {
                   onChange={handleInputChange}
                 />
               </div>
-
             </div>
           )}
         </div>
@@ -584,7 +668,6 @@ const AddStudent = () => {
             {isSubmitting ? "Registering Student..." : "Enroll Student"}
           </button>
         </div>
-
       </div>
     </form>
   );
