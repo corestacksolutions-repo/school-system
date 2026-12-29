@@ -2,33 +2,24 @@
 import { useContext } from "react";
 import { AdminContext } from "../../context/AdminContext";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 const Classes = () => {
-  const { adminData, adminToken } = useContext(AdminContext);
+  const { 
+    adminToken,
+    getAllClasses,
+        classes,
+        setClasses,
+        removeEntry
+  } = useContext(AdminContext);
 
   const navigate = useNavigate()
 
+  useEffect(() => {
+    getAllClasses()
+  }, [adminToken])
+
   // Temporary sample data
-  const classes = [
-    {
-      id: 1,
-      name: "Form 1",
-      students: 77,
-      subjects: ["Mathematics", "English", "Biology"],
-    },
-    {
-      id: 2,
-      name: "Form 2",
-      students: 65,
-      subjects: ["Mathematics", "English", "Physics"],
-    },
-    {
-      id: 3,
-      name: "Form 3",
-      students: 82,
-      subjects: ["Chemistry", "Biology", "Geography"],
-    },
-  ];
 
   return (
     <div className="m-5">
@@ -61,7 +52,7 @@ const Classes = () => {
               {/* Table Rows */}
               {classes.map((item, index) => (
                 <div
-                  key={item.id}
+                  key={index}
                   className="grid grid-cols-[0.5fr_2fr_1.2fr_2.5fr_1fr] items-center py-4 px-6 border-b text-gray-500 hover:bg-gray-50 transition-all"
                 >
                   {/* Number */}
@@ -69,7 +60,7 @@ const Classes = () => {
 
                   {/* Class Name */}
                   <p className="font-medium text-gray-700">
-                    {item.name}
+                    {item.className}
                   </p>
 
                   {/* Number of Students */}
@@ -89,14 +80,15 @@ const Classes = () => {
 
                   {/* Actions */}
                   <div className="flex justify-center gap-3">
-                    <button
+                    {/* <button
                       className="text-blue-500 hover:text-blue-700 font-medium"
                       title="Edit Class"
                     >
                       Edit
-                    </button>
+                    </button> */}
 
                     <button
+                      onClick={() => removeEntry(item._id, 'class')}
                       className="text-red-400 hover:text-red-600 font-medium"
                       title="Delete Class"
                     >
@@ -122,3 +114,26 @@ const Classes = () => {
 };
 
 export default Classes;
+
+
+
+  // const classesData = [
+  //   {
+  //     id: 1,
+  //     name: "Form 1",
+  //     students: 77,
+  //     subjects: ["Mathematics", "English", "Biology"],
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Form 2",
+  //     students: 65,
+  //     subjects: ["Mathematics", "English", "Physics"],
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Form 3",
+  //     students: 82,
+  //     subjects: ["Chemistry", "Biology", "Geography"],
+  //   },
+  // ];

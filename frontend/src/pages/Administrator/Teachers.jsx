@@ -1,80 +1,30 @@
 import { User, Users } from "lucide-react";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { AdminContext } from '../../context/AdminContext'
+import { useEffect } from "react";
 
 
 
-{/*data */}
-const teachersData = [
-  {
-    id: 1,
-    fullName: "Grace Banda",
-    department: "Science",
-    idNumber: "TX0001",
-    classes: ["Form 3A", "Form 4B"],
-    phoneNumber: "+265 991 204 511"
-  },
-  {
-    id: 2,
-    fullName: "Daniel Phiri",
-    department: "Mathematics",
-    idNumber: "TX0002",
-    classes: ["Form 2A", "Form 4A"],
-    phoneNumber: "+265 882 319 408"
-  },
-  {
-    id: 3,
-    fullName: "Chisomo Mwale",
-    department: "English",
-    idNumber: "TX0003",
-    classes: ["Form 1B"],
-    phoneNumber: "+265 993 482 190"
-  },
-  {
-    id: 4,
-    fullName: "Patrick Nkhoma",
-    department: "Computer Studies",
-    idNumber: "TX0004",
-    classes: ["Form 3B", "Form 4A"],
-    phoneNumber: "+265 884 551 723"
-  },
-  {
-    id: 5,
-    fullName: "Thandiwe Gondwe",
-    department: "Humanities",
-    idNumber: "TX0005",
-    classes: ["Form 1A", "Form 2B"],
-    phoneNumber: "+265 995 612 334"
-  },
-  {
-    id: 6,
-    fullName: "Samuel Kachale",
-    department: "Physical Education",
-    idNumber: "TX0006",
-    classes: ["Form 2A"],
-    phoneNumber: "+265 888 740 912"
-  },
-  {
-    id: 7,
-    fullName: "Ester Mhone",
-    department: "Science",
-    idNumber: "TX0007",
-    classes: ["Form 1A", "Form 3A"],
-    phoneNumber: "+265 997 823 456"
-  },
-  {
-    id: 8,
-    fullName: "Victor Chirwa",
-    department: "Agriculture",
-    idNumber: "TX0008",
-    classes: ["Form 2B", "Form 4B"],
-    phoneNumber: "+265 881 905 647"
-  }
-];
 
 
 const Teachers = () => {
 
   const navigate = useNavigate()
+
+  const {
+    adminToken,
+    getAllTeachers,
+    teachers,
+    setTeachers,
+    removeEntry
+  } = useContext(AdminContext)
+
+  console.log(`from teachers component: `, teachers.length)
+
+  useEffect(() => {
+    getAllTeachers()
+  }, [adminToken])
 
   return (
     <div className=''>
@@ -119,7 +69,9 @@ const Teachers = () => {
             <Users size={28} className="text-green-500" />
           </div>
           <div>
-            <p className="text-xl font-semibold text-gray-600">20</p>
+            <p className="text-xl font-semibold text-gray-600">
+              {teachers.length}
+            </p>
             <p className="text-gray-400">Total Teachers</p>
           </div>
         </div>
@@ -146,7 +98,7 @@ const Teachers = () => {
                     </div>
 
                     {/* Data Row */}
-                    {teachersData.map((data, index)=>
+                    {teachers.map((data, index)=>
                     <div className="grid grid-cols-[50px_1fr_1fr_1fr_1fr_0.7fr] bg-white">
                       <div className=" border-b border-gray-300 px-4 py-2">
                           {index+1}
@@ -159,36 +111,44 @@ const Teachers = () => {
                            </div>
                            <div className="flex flex-col">
                                <text className="">
-                                  {data.fullName}
+                                  {data.name}
                                </text>
-                               <text className="text-[12px] font-light">
-                                  {data.department}
-                                </text> 
+                               {/* {teachersData.map((dpt, z) => (
+                                <text key={z} className="text-[12px] font-light">
+                                  {dpt.department}
+                                </text>
+                               ))
+                                }  */}
                            </div>
                       </div>
+                      
+                          <div className=" border-b border-gray-300 px-4 py-2">
+                           {data.teacherUID}
+                          </div>
+                     
                       <div className=" border-b border-gray-300 px-4 py-2">
-                           {data.idNumber}
-                      </div>
-                      <div className=" border-b border-gray-300 px-4 py-2">
-                           <a href="#" className="">{data.phoneNumber}</a>  
+                           <a href="#" className="">{data.phone}</a>  
                       </div>
                       <div className="flex flex-wrap gap-3  border-b border-gray-300 px-4 py-2">
                           {/*classes */}
-                          {data.classes.map((item)=>
-                            <p className="font-semibold text-xs">
+                          {data.assignedClasses.map((item, i)=>(
+                            <p key={i} className="font-semibold text-xs">
                                {item},
                             </p>
-
+                          )
                           )}
                           
                       </div>
                       <div className="border-b border-gray-300 px-4 py-2 flex items-center justify-center gap-4">
-                        <button className="cursor-pointer  font-normal flex  gap-4 items-center text-red-900">
+                        <button 
+                          onClick={() => removeEntry(data._id, 'teacher')}
+                          className="cursor-pointer  font-normal flex  gap-4 items-center text-red-900"
+                        >
                            Delete
                         </button>
-                        <button className="cursor-pointer flex gap-4 items-center text-blue-900">
+                        {/* <button className="cursor-pointer flex gap-4 items-center text-blue-900">
                            Edit
-                        </button>
+                        </button> */}
                       </div>
                     </div>
                     )}
@@ -202,3 +162,74 @@ const Teachers = () => {
 }
 
 export default Teachers
+
+
+
+
+{/*data */}
+// const teachersData = [
+//   {
+//     id: 1,
+//     fullName: "Grace Banda",
+//     department: "Science",
+//     idNumber: "TX0001",
+//     classes: ["Form 3A", "Form 4B"],
+//     phoneNumber: "+265 991 204 511"
+//   },
+//   {
+//     id: 2,
+//     fullName: "Daniel Phiri",
+//     department: "Mathematics",
+//     idNumber: "TX0002",
+//     classes: ["Form 2A", "Form 4A"],
+//     phoneNumber: "+265 882 319 408"
+//   },
+//   {
+//     id: 3,
+//     fullName: "Chisomo Mwale",
+//     department: "English",
+//     idNumber: "TX0003",
+//     classes: ["Form 1B"],
+//     phoneNumber: "+265 993 482 190"
+//   },
+//   {
+//     id: 4,
+//     fullName: "Patrick Nkhoma",
+//     department: "Computer Studies",
+//     idNumber: "TX0004",
+//     classes: ["Form 3B", "Form 4A"],
+//     phoneNumber: "+265 884 551 723"
+//   },
+//   {
+//     id: 5,
+//     fullName: "Thandiwe Gondwe",
+//     department: "Humanities",
+//     idNumber: "TX0005",
+//     classes: ["Form 1A", "Form 2B"],
+//     phoneNumber: "+265 995 612 334"
+//   },
+//   {
+//     id: 6,
+//     fullName: "Samuel Kachale",
+//     department: "Physical Education",
+//     idNumber: "TX0006",
+//     classes: ["Form 2A"],
+//     phoneNumber: "+265 888 740 912"
+//   },
+//   {
+//     id: 7,
+//     fullName: "Ester Mhone",
+//     department: "Science",
+//     idNumber: "TX0007",
+//     classes: ["Form 1A", "Form 3A"],
+//     phoneNumber: "+265 997 823 456"
+//   },
+//   {
+//     id: 8,
+//     fullName: "Victor Chirwa",
+//     department: "Agriculture",
+//     idNumber: "TX0008",
+//     classes: ["Form 2B", "Form 4B"],
+//     phoneNumber: "+265 881 905 647"
+//   }
+// ];

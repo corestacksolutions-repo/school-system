@@ -7,39 +7,25 @@ import {
   Users,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 
 const Students = () => {
-  const { adminData, adminToken } = useContext(AdminContext);
+  const { 
+    adminToken,
+    getAllStudents,
+        students,
+        setStudents,
+        removeEntry
+
+  } = useContext(AdminContext);
+
+  useEffect(() => {
+        getAllStudents()
+      }, [adminToken])
 
   const navigate = useNavigate()
 
   // Temporary sample data
-  const students = [
-    {
-      id: 1,
-      studentId: "STU001",
-      name: "John Banda",
-      className: "Form 1",
-      parent: "Peter Banda",
-      performance: "Excellent",
-    },
-    {
-      id: 2,
-      studentId: "STU002",
-      name: "Mary Phiri",
-      className: "Form 2",
-      parent: "Grace Phiri",
-      performance: "Good",
-    },
-    {
-      id: 3,
-      studentId: "STU003",
-      name: "David Chirwa",
-      className: "Form 3",
-      parent: "James Chirwa",
-      performance: "Average",
-    },
-  ];
 
   return (
     <div className="m-5">
@@ -72,7 +58,9 @@ const Students = () => {
             <Users size={28} className="text-green-500" />
           </div>
           <div>
-            <p className="text-xl font-semibold text-gray-600">87</p>
+            <p className="text-xl font-semibold text-gray-600">
+              {students.length}
+            </p>
             <p className="text-gray-400">Total Students</p>
           </div>
         </div>
@@ -109,7 +97,7 @@ const Students = () => {
               {/* Table Rows */}
               {students.map((item, index) => (
                 <div
-                  key={item.id}
+                  key={index}
                   className="grid grid-cols-[0.4fr_1.2fr_2fr_0.9fr_2fr_1.3fr_1.2fr] items-center py-4 px-6 border-b text-sm text-gray-500 hover:bg-gray-50 transition-all"
                 >
                   {/* Number */}
@@ -117,7 +105,7 @@ const Students = () => {
 
                   {/* Student ID */}
                   <p className="font-medium text-gray-600">
-                    {item.studentId}
+                    {item.studentUID}
                   </p>
 
                   {/* Student Name */}
@@ -129,7 +117,7 @@ const Students = () => {
                   <p>{item.className}</p>
 
                   {/* Parent */}
-                  <p>{item.parent}</p>
+                  <p>{item.parent.name}</p>
 
                   {/* Performance */}
                   <div>
@@ -142,22 +130,23 @@ const Students = () => {
                           : "bg-yellow-50 text-yellow-600"
                       }`}
                     >
-                      {item.performance}
+                      {item.gender}
                     </span>
                   </div>
 
                   {/* Actions */}
                   <div className="flex justify-center gap-3">
-                    <button
+                    {/* <button
                       className="text-blue-500 hover:text-blue-700 font-medium"
                       title="Edit Student"
                     >
                       Edit
-                    </button>
+                    </button> */}
 
                     <button
                       className="text-red-400 hover:text-red-600 font-medium"
                       title="Delete Student"
+                      onClick={() => removeEntry(item._id, 'student')}
                     >
                       Delete
                     </button>
@@ -181,3 +170,33 @@ const Students = () => {
 };
 
 export default Students;
+
+
+
+// Temporary sample data
+  // const studentsData = [
+  //   {
+  //     id: 1,
+  //     studentId: "STU001",
+  //     name: "John Banda",
+  //     className: "Form 1",
+  //     parent: "Peter Banda",
+  //     performance: "Excellent",
+  //   },
+  //   {
+  //     id: 2,
+  //     studentId: "STU002",
+  //     name: "Mary Phiri",
+  //     className: "Form 2",
+  //     parent: "Grace Phiri",
+  //     performance: "Good",
+  //   },
+  //   {
+  //     id: 3,
+  //     studentId: "STU003",
+  //     name: "David Chirwa",
+  //     className: "Form 3",
+  //     parent: "James Chirwa",
+  //     performance: "Average",
+  //   },
+  // ];

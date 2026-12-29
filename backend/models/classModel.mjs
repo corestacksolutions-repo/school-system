@@ -3,6 +3,17 @@ import mongoose from "mongoose";
 
 const classSchema = new mongoose.Schema(
   {
+    classUID: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
+    removed: {
+        type: Boolean,
+        default: false
+    },
+
     schoolLevel: {
       type: String,
       enum: ["Primary", "Secondary"],

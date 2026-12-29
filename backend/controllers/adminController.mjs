@@ -1,4 +1,5 @@
 import { v2 as cloudinary } from 'cloudinary'
+import { generateClassReference, generateParentReference, generateStudentReference, generateTeacherReference } from '../utils/generateReferences.mjs'
 import jwt from 'jsonwebtoken'
 // import upload from '../middlewares/multer.mjs'
 import validator from "validator";
@@ -229,6 +230,8 @@ const addTeacher = async (req, res) => {
             salt
         );
 
+        const teacherUID = generateTeacherReference()
+
         // 10. Upload profile picture to Cloudinary
         console.log("\n========== UPLOADING PROFILE IMAGE ==========");
 
@@ -273,7 +276,9 @@ const addTeacher = async (req, res) => {
             profileimage: profileUpload.secure_url,
             idimage: idUpload.secure_url,
 
-            hashedPassword
+            hashedPassword,
+
+            teacherUID
         };
 
         // 13. Save teacher to MongoDB
@@ -502,6 +507,8 @@ const addParent = async (req, res) => {
 
         console.log(hashedPassword)
 
+        const parentUID = generateParentReference()
+
     // Upload profile picture
     profileUpload = await cloudinary.uploader.upload(
       profileFile.path,
@@ -548,6 +555,7 @@ const addParent = async (req, res) => {
       village: village.trim(),
       relationshipType,
       children: cleanChildren,
+      parentUID
     });
 
     await newParent.save();
@@ -764,6 +772,8 @@ const salt = await bcrypt.genSalt(10);
             salt
         );
 
+        const studentUID = generateStudentReference()
+
 
     // Upload student photograph to Cloudinary
     const imageUpload = await cloudinary.uploader.upload(
@@ -781,6 +791,7 @@ const salt = await bcrypt.genSalt(10);
       name: name.trim(),
       email: email.trim().toLowerCase(),
       hashedPassword,
+      studentUID,
       gender,
       dob: parsedDob,
       admissionYear: parsedAdmissionYear,
@@ -930,8 +941,11 @@ const addClass = async (req, res) => {
       });
     }
 
+    const classUID = generateClassReference()
+
     // Create class
     const newClass = new classModel({
+        classUID,
       schoolLevel,
       className: className.trim(),
       subjects: cleanSubjects,
@@ -1006,5 +1020,141 @@ const adminLogin = async (req, res) => {
     }
 }
 
+const getAllTeachers = async (req, res) => {
+    try {
+        console.log(`Fetching all available teachers`)
 
-export { adminLogin, addTeacher, addParent, addStudent, addClass }
+        const teachers = await teacherModel.find({removed: false}).select('-hashedPassword')
+        res.json({
+            success: true,
+            teachers
+        })
+    } catch (error) {
+        console.log(error)
+        res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const getAllParents = async (req, res) => {
+    try {
+        console.log(`Fetching all available parents`)
+
+        const parents = await parentModel.find({removed: false}).select('-hashedPassword')
+        res.json({
+            success: true,
+            parents
+        })
+    } catch (error) {
+        console.log(error)
+        res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const getAllStudents = async (req, res) => {
+    try {
+        console.log(`Fetching all available students`)
+
+        const students = await studentModel.find({removed: false}).select('-hashedPassword')
+        res.json({
+            success: true,
+            students
+        })
+    } catch (error) {
+        console.log(error)
+        res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const getAllClasses = async (req, res) => {
+    try {
+        
+        const classes = await classModel.find({removed: false})
+
+        res.json({
+            success: true,
+            classes
+        })
+
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const adminRemoveEntry = async (req, res) => {
+    try {
+        const { id, type } = req.body;
+
+        if (!id || !type) {
+            return res.status(400).json({
+                success: false,
+                message: "Record ID and type are required."
+            });
+        }
+
+        const models = {
+            teacher: teacherModel,
+            parent: parentModel,
+            student: studentModel,
+            class: classModel
+        };
+
+        const selectedModel = models[type];
+        console.log(`Logging the selected model: `, selectedModel)
+
+        if (!selectedModel) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid record type."
+            });
+        }
+
+        const updatedEntry = await selectedModel.findOneAndUpdate(
+            {
+                _id: id,
+                removed: false
+            },
+            {
+                $set: { removed: true }
+            },
+            {
+                new: true
+            }
+        );
+
+        if (!updatedEntry) {
+            return res.status(404).json({
+                success: false,
+                message: "Record not found or has already been removed."
+            });
+        }
+
+        return res.json({
+            success: true,
+            message: `${type} removed successfully.`
+        });
+
+    } catch (error) {
+        console.error("Remove entry error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to remove this record."
+        });
+    }
+};
+
+
+
+export { adminLogin, addTeacher, addParent, addStudent, addClass, getAllTeachers, getAllParents, getAllStudents, getAllClasses, adminRemoveEntry }

@@ -9,6 +9,17 @@ const teacherSchema = new mongoose.Schema(
       trim: true,
     },
 
+    teacherUID: {
+      type: String,
+      required: true,
+      unique: true,
+    },
+
+    removed: {
+        type: Boolean,
+        default: false
+    },
+
     email: {
       type: String,
       required: true,

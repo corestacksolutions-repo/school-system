@@ -12,7 +12,13 @@ import {
 } from "lucide-react";
 
 const Dashboard = () => {
-  const { adminData, adminToken } = useContext(AdminContext);
+  const { 
+    adminData, 
+    adminToken,
+    students,
+    teachers,
+    classes
+  } = useContext(AdminContext);
 
   // Temporary mock data
   const underperformers = [
@@ -103,17 +109,17 @@ const Dashboard = () => {
   const stats = [
     {
       title: "Students",
-      value: 87,
+      value: `${students.length}`,
       icon: Users,
     },
     {
       title: "Teachers",
-      value: 10,
+      value: `${teachers.length}`,
       icon: GraduationCap,
     },
     {
       title: "Classes",
-      value: 8,
+      value: `${classes.length}`,
       icon: BookOpen,
     },
   ];

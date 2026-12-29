@@ -27,6 +27,8 @@ const PannelNavbar = () => {
 
         studentToken && setStudentToken('')
         studentToken && localStorage.removeItem('studentToken')
+
+        navigate('/')
     }
   return (
     <div className='flex justify-between items-center px-4 sm:px-10 py-3 border-b border-gray-200 bg-white'>
