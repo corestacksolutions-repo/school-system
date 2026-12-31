@@ -2,6 +2,11 @@ import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 
 
+import teacherModel from "../models/teacherModel.mjs";
+import authTeacher from '../middlewares/teacherAuthMiddleware.mjs';
+
+
+
 
 const teacherLogIn = async (req, res) => {
     try {
@@ -50,7 +55,84 @@ const teacherLogIn = async (req, res) => {
     }
 }
 
+const getTeacherProfile = async (req, res) => {
+    try {
+        
+        console.log(`The get teach profile endpoint hit`)
+
+        const {
+            teacherId: _id
+        } = req
+
+        console.log(`The teacherID: `, _id)
+
+        const teacherProfile = await teacherModel.findById(_id).select('-hashedPassword')
+        console.log(teacherProfile)
 
 
 
-export { teacherLogIn }
+        res.json({
+            success: true,
+            teacherProfile
+        })
+
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const updateTeacherProfile = async (req, res) => {
+    try {
+
+        console.log(`Teach update endpoint hit`)
+
+        const {
+            teacherId: _id
+        } = req
+
+        const {
+            phone,
+            district,
+            traditionalAuthority,
+            village,
+            assignedClasses,
+            assignedSubjects
+        } = req.body
+
+        // Parse arrays if they arrive as JSON strings
+        if (typeof assignedClasses === "string") {
+            assignedClasses = JSON.parse(assignedClasses);
+        }
+
+        if (typeof assignedSubjects === "string") {
+            assignedSubjects = JSON.parse(assignedSubjects);
+        }
+
+        await teacherModel.findByIdAndUpdate(_id, {
+            phone, 
+            district, 
+            traditionalAuthority,
+            village,
+            assignedClasses,
+            assignedSubjects
+        })
+
+        res.json({
+            success: true,
+            message: `Profile updated`
+        })
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+
+
+
+export { teacherLogIn, getTeacherProfile, updateTeacherProfile }

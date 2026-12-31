@@ -2,6 +2,7 @@ import { useContext, useState } from "react"
 import { AppContext } from "../context/AppContext"
 import { useNavigate } from "react-router-dom"
 import axios from 'axios'
+import { toast } from 'react-toastify'
 import { AdminContext } from "../context/AdminContext"
 import { ParentContext } from "../context/ParentContext"
 import { StudentContext } from "../context/StudentContext"
@@ -91,6 +92,8 @@ const Login = () => {
                     payload
                 )
 
+                console.log(data)
+
                 if (data.success) {
                     localStorage.setItem('teacherToken', data.teacherToken)
                     setTeacherToken(data.teacherToken)
@@ -101,15 +104,18 @@ const Login = () => {
                 }
 
                 // navigate('/teacher-dashboard')
-            }else if (useState === 'Parent') {
+            }else if (userState === 'Parent') {
                 console.log(`Submitting as a Parent`)
                 console.log(payload)
+
 
                 const {
                     data
                 } = await axios.post(backendUrl+`/api/parent/login`,
                     payload
                 )
+
+                console.log(data)
 
                 if (data.success) {
                     localStorage.setItem('parentToken', data.parentToken)
@@ -119,7 +125,7 @@ const Login = () => {
                 }else {
                     toast.error(data.message)
                 }
-            }else if (useState === 'Student') {
+            }else if (userState === 'Student') {
                 console.log(`Submitting as a Student`)
                 console.log(payload)
 

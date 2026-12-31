@@ -1,4 +1,6 @@
+import axios from "axios"
 import { createContext, useState } from "react"
+import { toast } from 'react-toastify'
 
 export const TeacherContext = createContext()
 
@@ -8,11 +10,38 @@ const TeacherContextProvider = (props) => {
 
     const [teacherData, setTeacherData] = useState(false)
 
+    const backendUrl = import.meta.env.VITE_BACKEND_URL
+
+
+    const getTeacherProfile = async () => {
+        try {
+            
+            const {
+                data
+            } = await axios.get(backendUrl+`/api/teacher/get-profile`, {
+                headers: {teacherToken}
+            })
+
+            console.log(data)
+
+            if (data.success) {
+                setTeacherData(data.teacherProfile)
+                console.log(data.teacherProfile)
+            }else {
+                toast.error(data.message)
+            }
+
+        } catch (error) {
+            toast.error(error.message)
+        }
+    }
+
     const value = {
         teacherData,
         setTeacherData,
         teacherToken,
-        setTeacherToken
+        setTeacherToken,
+        getTeacherProfile
     }
 
   return (

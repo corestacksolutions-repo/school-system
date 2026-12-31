@@ -19,8 +19,11 @@ import AddStudent from './pages/Administrator/AddStudent';
 import AddParent from './pages/Administrator/AddParent';
 
 import TDashboard from './pages/Teacher/Dashboard';
+import TProfile from './pages/Teacher/Profile'
 import SDashboard from './pages/student/Dashboard';
 import PDashboard from './pages/parent/Dashboard';
+import PProfile from './pages/parent/Profile'
+import SProfile from './pages/student/Profile'
 
 
 const router = createBrowserRouter([
@@ -81,6 +84,9 @@ const router = createBrowserRouter([
             {
                 path: "/teacher-dashboard",
                 Component: TDashboard
+            },{
+                path: '/teacher-profile',
+                Component: TProfile
             }
         ]
 
@@ -93,14 +99,10 @@ const router = createBrowserRouter([
                 path: "/parent-dashboard",
                 Component: PDashboard
             },
-            // {
-            //     path: '/parent-appointments',
-            //     Component: DoctorAppointments
-            // },
-            // {
-            //     path: '/parent-profile',
-            //     Component: DoctorProfile
-            // }
+            {
+                path: '/parent-profile',
+                Component: PProfile
+            }
         ]
 
     },
@@ -112,14 +114,10 @@ const router = createBrowserRouter([
                 path: "/student-dashboard",
                 Component: SDashboard
              },
-            // {
-            //     path: '/student-appointments',
-            //     Component: DoctorAppointments
-            // },
-            // {
-            //     path: '/student-profile',
-            //     Component: DoctorProfile
-            // }
+            {
+                path: '/student-profile',
+                Component: SProfile
+            }
         ]
 
     },

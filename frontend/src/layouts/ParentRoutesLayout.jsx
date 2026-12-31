@@ -9,9 +9,9 @@ const ParentRoutesLayout = () => {
 
 const { parentToken } = useContext(ParentContext)
 
-   // if (!parentToken) {
-   //     return <Navigate to="/login" replace />
-   // }
+//    if (!parentToken) {
+//        return <Navigate to="/login" replace />
+//    }
 
   return (
     <div className="w-full flex items-start min-h-screen bg-[#F8F9FD]">

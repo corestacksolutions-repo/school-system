@@ -2,6 +2,9 @@ import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 
 
+import parentModel from "../models/parentModel.mjs";
+
+
 
 const parentLogIn = async (req, res) => {
     try {
@@ -50,7 +53,71 @@ const parentLogIn = async (req, res) => {
     }
 }
 
+const getParentProfile = async (req, res) => {
+    try {
+        
+        console.log(`The get parent profile endpoint hit`)
+
+        const {
+            parentId: _id
+        } = req
+
+        console.log(`The parentID: `, _id)
+
+        const parentProfile = await parentModel.findById(_id).select('-hashedPassword')
+        console.log(parentProfile)
 
 
 
-export { parentLogIn }
+        res.json({
+            success: true,
+            parentProfile
+        })
+
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const updateParentProfile = async (req, res) => {
+    try {
+
+        console.log(`Parent update endpoint hit`)
+
+        const {
+            parentId: _id
+        } = req
+
+        const {
+            phone,
+            district,
+            traditionalAuthority,
+            village
+        } = req.body
+
+        await parentModel.findByIdAndUpdate(_id, {
+            phone, 
+            district, 
+            traditionalAuthority,
+            village
+        })
+
+        res.json({
+            success: true,
+            message: `Profile updated`
+        })
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+
+
+
+export { parentLogIn, getParentProfile, updateParentProfile }

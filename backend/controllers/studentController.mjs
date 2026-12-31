@@ -2,6 +2,9 @@ import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
 
 
+import studentModel from "../models/studentModel.mjs";
+
+
 
 const studentLogIn = async (req, res) => {
     try {
@@ -16,20 +19,20 @@ const studentLogIn = async (req, res) => {
 
         console.log(email, password)
 
-        const student = awaitstudentModel.findOne({email})
+        const student = await studentModel.findOne({email})
         console.log(student)
 
-        if (student) {
+        if (!student) {
             return res.json({
                 success: false,
                 message: `Invalid Credentials`
             })
         }
 
-        const isMatch = await bcrypt.compare(password,student.hashedPassword)
+        const isMatch = await bcrypt.compare(password, student.hashedPassword)
 
         if (isMatch) {
-            conststudentToken = jwt.sign({id: student._id}, process.env.JWT_SECRET_KEY)
+            const studentToken = jwt.sign({id: student._id}, process.env.JWT_SECRET_KEY)
             console.log(`studentToken: `, studentToken)
             return res.json({
                 success: true,
@@ -50,7 +53,70 @@ const studentLogIn = async (req, res) => {
     }
 }
 
+const getStudentProfile = async (req, res) => {
+    try {
+        
+        console.log(`The get student profile endpoint hit`)
+
+        const {
+            studentId: _id
+        } = req
+
+        console.log(`The studentID: `, _id)
+
+        const studentProfile = await studentModel.findById(_id).select('-hashedPassword')
+        console.log(studentProfile)
 
 
 
-export { studentLogIn }
+        res.json({
+            success: true,
+            studentProfile
+        })
+
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+const updateStudentProfile = async (req, res) => {
+    try {
+
+        console.log(`Student update endpoint hit`)
+
+        const {
+            studentId: _id
+        } = req
+
+        const {
+            phone,
+            district,
+            traditionalAuthority,
+            village
+        } = req.body
+
+        await studentModel.findByIdAndUpdate(_id, {
+            phone, 
+            district, 
+            traditionalAuthority,
+            village
+        })
+
+        res.json({
+            success: true,
+            message: `Profile updated`
+        })
+    } catch (error) {
+        return res.json({
+            success: false,
+            message: error.message
+        })
+    }
+}
+
+
+
+export { studentLogIn, getStudentProfile, updateStudentProfile }
