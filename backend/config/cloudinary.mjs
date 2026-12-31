@@ -24,35 +24,35 @@ const connectCloudinary = async () => {
 
   // TEMPORARY diagnostic test: remove after troubleshooting.
 
-const testFile =
-  'C:\Users\hp\school-system\frontend\src\assets\assets_frontend\doc4.png'
+// const testFile =
+//   'C:\Users\hp\school-system\frontend\src\assets\assets_frontend\doc4.png'
 
-console.log('Path being checked:', testFile)
-console.log('File exists:', fs.existsSync(testFile))
+// console.log('Path being checked:', testFile)
+// console.log('File exists:', fs.existsSync(testFile))
 
-if (!fs.existsSync(testFile)) {
-  console.error('Test image was not found.')
-  return
-}
+// if (!fs.existsSync(testFile)) {
+//   console.error('Test image was not found.')
+//   return
+// }
 
-console.log('Image found successfully!')
+// console.log('Image found successfully!')
 
-  try {
-    const uploadResult = await cloudinary.uploader.upload(testFile, {
-      resource_type: 'image',
-      public_id: `upload-test-${Date.now()}`
-    })
+//   try {
+//     const uploadResult = await cloudinary.uploader.upload(testFile, {
+//       resource_type: 'image',
+//       public_id: `upload-test-${Date.now()}`
+//     })
 
-    console.log('Upload successful:', uploadResult.secure_url)
-  } catch (error) {
-    console.error('Upload test failed:', {
-      message: error.message,
-      http_code: error.http_code,
-      name: error.name,
-      error: error.error,
-      response: error.response
-    })
-  }
+//     console.log('Upload successful:', uploadResult.secure_url)
+//   } catch (error) {
+//     console.error('Upload test failed:', {
+//       message: error.message,
+//       http_code: error.http_code,
+//       name: error.name,
+//       error: error.error,
+//       response: error.response
+//     })
+//   }
 }
 
 export default connectCloudinary
