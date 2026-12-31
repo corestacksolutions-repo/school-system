@@ -25,7 +25,7 @@ const connectCloudinary = async () => {
   // TEMPORARY diagnostic test: remove after troubleshooting.
 
 const testFile =
-  'C:/Users/hp/school-system/frontend/src/assets/assets_frontend/doc4.png'
+  'C:\Users\hp\school-system\frontend\src\assets\assets_frontend\doc4.png'
 
 console.log('Path being checked:', testFile)
 console.log('File exists:', fs.existsSync(testFile))
