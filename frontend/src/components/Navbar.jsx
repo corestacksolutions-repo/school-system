@@ -42,7 +42,7 @@ const Navbar = () => {
                        
                    </div>
 
-                    <nav className="hidden lg:flex gap-6 items-center tracking-wider">
+                    {/* <nav className="hidden lg:flex gap-6 items-center tracking-wider">
                            <Link>
                               Academics
                            </Link>
@@ -58,7 +58,7 @@ const Navbar = () => {
                            <Link>
                               Academics
                            </Link>
-                    </nav>
+                    </nav> */}
 
                    {/* <Link to='/' className="px-4 p-1 bg-blue-900 text-white font-light hover:bg-blue-900">
                       Log In
